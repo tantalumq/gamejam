@@ -70,7 +70,7 @@ float get_dither(vec2 uv, vec2 step_size) {
 	vec2 bayer_coord = floor(uv / step_size + 1.0e-5);
 	vec2 grid_uv = bayer_coord * step_size + step_size * 0.5;
 	float dist = distance(grid_uv, center);
-	float t = pow(clamp(dist / radius, 0.0, 1.0), falloff);
+	float t = pow(clamp(dist / max(radius, 0.0001), 0.0, 1.0), falloff);
 	float threshold;
 	if (bayer_size == 0) {
 		threshold = get_bayer2(bayer_coord);
