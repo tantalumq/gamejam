@@ -43,7 +43,7 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX2" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = ExtResource("1_rgg5t")
 player1 = NodePath("Player")
 player1_pos = Vector2(31, 145)

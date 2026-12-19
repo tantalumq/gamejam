@@ -185,6 +185,7 @@ size = Vector2(22, 22)
 [node name="Lvl1" type="Node2D" unique_id=1837349691 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = SubResource("GDScript_s7cis")
 player1 = NodePath("Player")
+player1_pos = Vector2(31, 150)
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("enemy_shoot")]
 
@@ -207,11 +208,7 @@ collision_enabled = false
 
 [node name="Player" parent="." unique_id=1886080669 groups=["Player"] instance=ExtResource("2_hrf72")]
 position = Vector2(31, 150)
-move_speed = 100.0
-jump_velocity = -301.0
 gravity = 850.0
-coyote_time = 0.2
-jump_buffer_time = 0.1
 
 [node name="enemy_shoot" parent="." unique_id=1389728824 instance=ExtResource("4_6namc")]
 position = Vector2(249, 86)
