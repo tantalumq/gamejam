@@ -3,9 +3,9 @@ class_name Player
 
 signal died
 
-@export_group("Настройки движения")
-@export var move_speed: float = 300.0
-@export var jump_velocity: float = -400.0
+#@export_group("Настройки движения")
+var move_speed: float = 150.0
+var jump_velocity: float = -250.0
 @export var gravity: float = 980.0
 
 @export_group("Управление")
@@ -13,22 +13,39 @@ signal died
 @export var left_action: StringName = &"move_left_2d"
 @export var right_action: StringName = &"move_right_2d"
 
-@export_group("Настройки прыжка")
-@export var coyote_time: float = 0.15
-@export var jump_buffer_time: float = 0.15
+#@export_group("Настройки прыжка")
+var coyote_time: float = 0.1
+var jump_buffer_time: float = 0.1
 
 
 @export_group("Узлы")
-@export var sprite: Sprite2D
+@export var player_sprites: AnimatedSprite2D
+@export var enemy_sprites: AnimatedSprite2D
 @export var collision: CollisionShape2D
 @export var enemy_detector: Area2D
+@export var detector: Area2D
 
 
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var is_dead: bool = false
 var controls_locked: bool = false
+var active_sprite: AnimatedSprite2D
 
+func _ready() -> void:
+	# Скрываем оба спрайта
+	player_sprites.hide()
+	enemy_sprites.hide()
+
+	# Выбираем спрайт по группе
+	if is_in_group("Player"):
+		active_sprite = player_sprites
+	elif is_in_group("Enemy"):
+		active_sprite = enemy_sprites
+
+	# Показываем нужный спрайт
+	if active_sprite:
+		active_sprite.show()
 
 func _physics_process(delta: float) -> void:
 	if is_dead or controls_locked:
@@ -64,9 +81,11 @@ func _physics_process(delta: float) -> void:
 		velocity.x = 0.0
 
 	# Поворот спрайта
-	if sprite and direction != 0:
-		sprite.flip_h = direction < 0
+	if active_sprite and direction != 0:
+		active_sprite.flip_h = direction < 0
 
+	update_animation(direction)
+	
 	# Применение движения
 	move_and_slide()
 
@@ -91,12 +110,19 @@ func die() -> void:
 		return
 
 	is_dead = true
+	visible = false
+	detector.set_deferred("monitoring", false)
+	detector.set_deferred("monitorable", false)
+	
 	died.emit()
 
 
 func respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
+	visible = true
+	detector.set_deferred("monitoring", true)
+	detector.set_deferred("monitorable", true)
 
 
 func lock_controls() -> void:
@@ -106,3 +132,26 @@ func lock_controls() -> void:
 
 func unlock_controls() -> void:
 	controls_locked = false
+
+
+func update_animation(direction: float) -> void:
+	if not active_sprite:
+		return
+
+	var animation_name: StringName
+
+	# Прыжок имеет наивысший приоритет
+	if not is_on_floor():
+		animation_name = &"Jump"
+
+	# Движение влево или вправо
+	elif direction != 0:
+		animation_name = &"Run"
+
+	# Персонаж стоит
+	else:
+		animation_name = &"Idle"
+
+	# Не перезапускаем анимацию каждый кадр
+	if active_sprite.animation != animation_name:
+		active_sprite.play(animation_name)

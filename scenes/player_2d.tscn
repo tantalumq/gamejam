@@ -1,35 +1,193 @@
 [gd_scene format=3 uid="uid://beee4w6q1cjxh"]
 
 [ext_resource type="Script" uid="uid://dabmemhjfcr0h" path="res://scripts/player_2d.gd" id="1_kjwfp"]
-[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_sxvnq"]
+[ext_resource type="Texture2D" uid="uid://dqbwolb68rwpt" path="res://assets/sprites/Player/Player_Idle.png" id="2_kjwfp"]
+[ext_resource type="Texture2D" uid="uid://5eodnho0mvjb" path="res://assets/sprites/Player/Player_Jump.png" id="3_fd0ad"]
+[ext_resource type="Texture2D" uid="uid://ce4pwvfie3rpg" path="res://assets/sprites/Player/Player_Run.png" id="4_0eb65"]
+[ext_resource type="Texture2D" uid="uid://d0cskwb23y45w" path="res://assets/sprites/Enemy/Enemy_Idle.png" id="5_t7ilk"]
+[ext_resource type="Texture2D" uid="uid://bnb580ffqaahb" path="res://assets/sprites/Enemy/Enemy_Jump.png" id="6_coak4"]
+[ext_resource type="Texture2D" uid="uid://c5dnpnrqvomhs" path="res://assets/sprites/Enemy/Enemy_Run.png" id="7_52lhp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxvnq"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd0ad"]
+atlas = ExtResource("2_kjwfp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtn56"]
+atlas = ExtResource("3_fd0ad")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7ilk"]
+atlas = ExtResource("3_fd0ad")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_coak4"]
+atlas = ExtResource("4_0eb65")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52lhp"]
+atlas = ExtResource("4_0eb65")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ogw2"]
+atlas = ExtResource("4_0eb65")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sax2w"]
+atlas = ExtResource("4_0eb65")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0eb65"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxvnq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd0ad")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtn56")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7ilk")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_coak4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52lhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ogw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sax2w")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 6.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsl2x"]
+atlas = ExtResource("5_t7ilk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h06f2"]
+atlas = ExtResource("5_t7ilk")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npbeb"]
+atlas = ExtResource("6_coak4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbbhx"]
+atlas = ExtResource("6_coak4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ucqq"]
+atlas = ExtResource("7_52lhp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_erxmv"]
+atlas = ExtResource("7_52lhp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2u1e3"]
+atlas = ExtResource("7_52lhp")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mf7oe"]
+atlas = ExtResource("7_52lhp")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bsl2x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsl2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h06f2")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npbeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbbhx")
+}],
+"loop": 1,
+"name": &"Jump",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ucqq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_erxmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2u1e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mf7oe")
+}],
+"loop": 1,
+"name": &"Run",
+"speed": 6.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7fikk"]
-size = Vector2(12, 17)
+size = Vector2(7.5, 14.2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjwfp"]
-size = Vector2(12.5, 17.5)
+size = Vector2(8, 15)
 
-[node name="Player2D" type="CharacterBody2D" unique_id=570607867 node_paths=PackedStringArray("sprite", "collision", "enemy_detector")]
+[node name="Player2D" type="CharacterBody2D" unique_id=570607867 node_paths=PackedStringArray("player_sprites", "enemy_sprites", "collision", "enemy_detector", "detector")]
 script = ExtResource("1_kjwfp")
-move_speed = 150.0
-jump_velocity = -250.0
-sprite = NodePath("Sprite2D")
+player_sprites = NodePath("PlayerSprite2D")
+enemy_sprites = NodePath("EnemySprite")
 collision = NodePath("CollisionShape2D")
 enemy_detector = NodePath("Detector")
+detector = NodePath("Detector")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=971122767]
-scale = Vector2(0.1, 0.15)
-texture = ExtResource("2_sxvnq")
+[node name="PlayerSprite2D" type="AnimatedSprite2D" parent="." unique_id=1558454598]
+sprite_frames = SubResource("SpriteFrames_0eb65")
+animation = &"Run"
+frame_progress = 0.664669
+
+[node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=209307518]
+sprite_frames = SubResource("SpriteFrames_bsl2x")
+animation = &"Run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2011219279]
-position = Vector2(0, 1.25)
+position = Vector2(0, 0.875)
 shape = SubResource("RectangleShape2D_7fikk")
 debug_color = Color(0.942514, 1.13589e-05, 0.605794, 0.42)
 
 [node name="Detector" type="Area2D" parent="." unique_id=1553454630]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=505362712]
-position = Vector2(0, 1.25)
+position = Vector2(0, 0.875)
 shape = SubResource("RectangleShape2D_kjwfp")
 
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
