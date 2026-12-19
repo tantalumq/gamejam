@@ -185,7 +185,7 @@ size = Vector2(22, 22)
 [node name="Lvl1" type="Node2D" unique_id=1837349691 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = SubResource("GDScript_s7cis")
 player1 = NodePath("Player")
-player1_pos = Vector2(31, 150)
+player1_pos = Vector2(5, 5)
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("enemy_shoot")]
 
