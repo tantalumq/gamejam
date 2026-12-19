@@ -122,3 +122,7 @@ func update_button(action: StringName) -> void:
 				break
 
 	target_button.text = key_text
+
+
+func _on_exit_pressed() -> void:
+	queue_free()

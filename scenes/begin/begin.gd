@@ -1,8 +1,27 @@
 extends Node2D
 
 @export var level: PackedScene
+@export var settings: PackedScene
 
 
 func _on_play_button_pressed() -> void:
 	if level:
 		get_tree().change_scene_to_packed(level)
+
+
+func _on_setting_button_pressed() -> void:
+	if settings:
+		var settings_scene := settings.instantiate()
+		get_tree().current_scene.add_child(settings_scene)
+
+func _process(delta: float) -> void:
+	if Input.is_action_pressed('ui_accept'):
+		var tween = get_tree().create_tween()
+		tween.tween_property($begin, "speed_scale", 10.0 , 0.5)
+	else:
+		var tween = get_tree().create_tween()
+		tween.tween_property($begin, "speed_scale", 2.17 , 0.5)
+
+
+func _on_begin_animation_finished(anim_name: StringName) -> void:
+	$Sprite2D.mouse_filter = 2
