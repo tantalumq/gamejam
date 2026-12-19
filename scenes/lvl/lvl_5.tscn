@@ -208,7 +208,6 @@ collision_enabled = false
 
 [node name="Player" parent="." unique_id=1886080669 groups=["Player"] instance=ExtResource("2_hrf72")]
 position = Vector2(31, 150)
-gravity = 850.0
 
 [node name="enemy_shoot" parent="." unique_id=1389728824 instance=ExtResource("4_6namc")]
 position = Vector2(249, 86)
@@ -240,6 +239,7 @@ drag_horizontal_enabled = true
 [node name="switch" type="Area2D" parent="." unique_id=1730481178]
 position = Vector2(208, 145)
 script = ExtResource("6_6namc")
+metadata/_edit_group_ = true
 
 [node name="ImgDomik" type="Sprite2D" parent="switch" unique_id=2144824770]
 scale = Vector2(0.035, 0.035)
