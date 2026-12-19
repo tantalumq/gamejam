@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cbk3mvye6e8ud" path="res://scenes/lvl/switch.gd" id="6_6namc"]
 [ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="6_r2krp"]
 [ext_resource type="PackedScene" uid="uid://jc5ycga2p0d3" path="res://scenes/lvl/lvl_6.tscn" id="7_ys1ak"]
+[ext_resource type="PackedScene" uid="uid://bsgqqwwrtw65w" path="res://scenes/camera_2d.tscn" id="8_78lqv"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_ckhg3"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="11_78lqv"]
 
@@ -502,11 +503,8 @@ position = Vector2(610, 298)
 scale = Vector2(2, 2)
 next_level = ExtResource("7_ys1ak")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1833070707]
+[node name="Camera2D" parent="." unique_id=2139004318 instance=ExtResource("8_78lqv")]
 position = Vector2(320, 180)
-zoom = Vector2(3, 3)
-position_smoothing_enabled = true
-drag_horizontal_enabled = true
 
 [node name="switch" type="Area2D" parent="." unique_id=1730481178]
 position = Vector2(396, 304)

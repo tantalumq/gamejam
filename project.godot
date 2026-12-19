@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="gamejam"
-run/main_scene="uid://el2hukx6nsvp"
+run/main_scene="uid://d2cvy5r3vm0yt"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
