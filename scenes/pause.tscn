@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://tsf0qjxcdak7"]
+
+[ext_resource type="FontFile" uid="uid://cgpafm40ppucl" path="res://fonts/ft_RUBIKDIRT-REGULAR.TTF" id="1_f1d2v"]
+[ext_resource type="Script" uid="uid://d1b1ofmptedxq" path="res://scenes/pause.gd" id="1_r8yp4"]
+[ext_resource type="PackedScene" uid="uid://ogp86fpurl1n" path="res://scenes/settings.tscn" id="2_m0klm"]
+
+[node name="Pause" type="Control" unique_id=770040522]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8yp4")
+settings = ExtResource("2_m0klm")
+
+[node name="Panel" type="Panel" parent="." unique_id=621827011]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 50.0
+offset_right = 1870.0
+offset_bottom = 1030.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1815392220]
+layout_mode = 0
+offset_right = 1815.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_f1d2v")
+theme_override_font_sizes/font_size = 100
+text = "Пауза"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Panel" unique_id=1349519986]
+layout_mode = 0
+offset_left = 27.000015
+offset_top = 291.0
+offset_right = 1790.0
+offset_bottom = 948.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/MarginContainer2" unique_id=1780678219]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/MarginContainer2/HBoxContainer" unique_id=1750119087]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SettingButton" type="Button" parent="Panel/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=177309523]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_f1d2v")
+theme_override_font_sizes/font_size = 100
+text = "Настройки"
+
+[node name="ExitButton" type="Button" parent="Panel/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1386039541]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_f1d2v")
+theme_override_font_sizes/font_size = 100
+text = "Главное Меню
+"
+
+[connection signal="pressed" from="Panel/MarginContainer2/HBoxContainer/VBoxContainer/SettingButton" to="." method="_on_setting_button_pressed"]
+[connection signal="pressed" from="Panel/MarginContainer2/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
