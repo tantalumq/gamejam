@@ -5,6 +5,9 @@ extends Control
 @export var button_right: Button
 @export var button_left: Button
 @export var button_restart: Button
+@export var music_slider: HSlider
+
+var music_bus_index: int
 
 var current_action: StringName = &""
 var waiting_for_key: bool = false
@@ -12,6 +15,16 @@ var waiting_for_key: bool = false
 
 func _ready() -> void:
 	update_all_buttons()
+	
+	music_bus_index = AudioServer.get_bus_index("Music")
+
+	if music_bus_index == -1:
+		push_warning("Аудиошина Music не найдена!")
+		return
+
+	music_slider.value = db_to_linear(
+		AudioServer.get_bus_volume_db(music_bus_index)
+	) * 100.0
 
 
 func _on_button_jump_pressed() -> void:
@@ -136,3 +149,16 @@ func _on_exit_pressed() -> void:
 
 func _on_button_restart_pressed() -> void:
 	start_rebinding(&"restart")
+
+
+func _on_music_slider_value_changed(value: float) -> void:
+	if music_bus_index == -1:
+		return
+
+	if value <= 0:
+		AudioServer.set_bus_volume_db(music_bus_index, -80.0)
+	else:
+		AudioServer.set_bus_volume_db(
+			music_bus_index,
+			linear_to_db(value / 100.0)
+		)
