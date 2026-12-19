@@ -1,0 +1,33 @@
+extends Node2D
+
+signal blue_mirror_player(body: Node2D)
+
+@export var flip: bool = false
+
+var player: Player
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("Player") as Player
+	if flip:
+		$Sprite2D.flip_h = true
+
+
+func _process(_delta: float) -> void:
+	if not player:
+		return
+
+	if flip:
+		if player.global_position.x < global_position.x:
+			z_index = player.z_index + 1
+		else:
+			z_index = player.z_index - 1
+	else:
+		if player.global_position.x < global_position.x:
+			z_index = player.z_index - 1
+		else:
+			z_index = player.z_index + 1
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Player"):
+		blue_mirror_player.emit(body)

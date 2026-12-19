@@ -15,20 +15,30 @@ extends Node2D
 @export_group("Враги")
 @export var enemies: Array[CharacterBody2D] = []
 
+@export_group("Узлы")
+@export var tilemap_blue: TileMapLayer
+@export var tilemap_red: TileMapLayer
+
 
 var is_transitioning: bool = false
 var enemy_spawn_positions: Dictionary = {}
 
 
 func _ready() -> void:
+	set_world(false)
 	save_enemy_positions()
 
+	if dark.get_parent() is CanvasLayer:
+		dark.get_parent().visible = true
 	dark.visible = true
-
+	(dark.material as ShaderMaterial).set_shader_parameter("radius",
+	radius_start)
+	
 	player1.global_position = player1_pos
 	if not player1.died.is_connected(_on_player_died):
 		player1.died.connect(_on_player_died)
-
+	
+	await get_tree().create_timer(0.1).timeout
 	animate_shader(radius_start, radius_end)
 
 
@@ -140,3 +150,48 @@ func complete_level(next_level: PackedScene) -> void:
 		push_warning("LevelExit: next_level не назначен!")
 		is_transitioning = false
 		unlock_all_controls()
+
+
+func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
+	if body != player1:
+		return
+
+	# Переключаем физические слои
+	body.collision_layer = 2
+	body.collision_mask = 2
+
+	# Переключаем прозрачность миров
+	set_world(true)
+
+func set_world(red_active: bool) -> void:
+	if not tilemap_blue or not tilemap_red:
+		return
+
+	if red_active:
+		# Красный мир активен
+		tilemap_red.modulate.a8 = 255
+		tilemap_blue.modulate.a8 = 125
+
+		# Прозрачный мир рисуется поверх
+		tilemap_red.z_index = -2
+		tilemap_blue.z_index = -1
+	else:
+		# Синий мир активен
+		tilemap_blue.modulate.a8 = 255
+		tilemap_red.modulate.a8 = 125
+
+		# Прозрачный мир рисуется поверх
+		tilemap_blue.z_index = -2
+		tilemap_red.z_index = -1
+
+
+func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
+	if body != player1:
+		return
+
+	# Переключаем физические слои
+	body.collision_layer = 1
+	body.collision_mask = 1
+
+	# Переключаем прозрачность миров
+	set_world(false)
