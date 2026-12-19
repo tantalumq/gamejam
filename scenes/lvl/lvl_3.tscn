@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ftuybvilq1da" path="res://scenes/spike.tscn" id="3_sa7c1"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_60dln"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_v3kiu"]
-[ext_resource type="PackedScene" uid="uid://cyv8r7mdp65f7" path="res://scenes/lvl/lvl_5.tscn" id="6_dsgqq"]
+[ext_resource type="PackedScene" uid="uid://bnt0b0tc0i8je" path="res://scenes/lvl/lvl_4.tscn" id="7_60dln"]
 [ext_resource type="Script" uid="uid://doxbxq3jqm3sk" path="res://scenes/lvl/switch2.gd" id="8_60dln"]
 [ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="9_v3kiu"]
 
@@ -103,10 +103,14 @@ rendering_quadrant_size = 8
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("3_l714g")]
 position = Vector2(31, 126)
+collision_layer = 1
+collision_mask = 1
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("3_l714g")]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(284, 127)
+collision_layer = 1
+collision_mask = 1
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
 
@@ -126,7 +130,7 @@ zoom = Vector2(6, 6)
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_v3kiu")]
 position = Vector2(306, 125)
-next_level = ExtResource("6_dsgqq")
+next_level = ExtResource("7_60dln")
 
 [node name="switch" type="Area2D" parent="." unique_id=1920624152]
 position = Vector2(30, 99)
