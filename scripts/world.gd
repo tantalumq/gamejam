@@ -28,6 +28,7 @@ signal restart
 
 
 func _ready() -> void:
+	RenderingServer.set_default_clear_color(Color.BLACK)
 	player1_pos = player1.global_position
 	call_deferred("set_world", start_red_world)
 	if tilemap_blue and tilemap_red:
@@ -37,7 +38,14 @@ func _ready() -> void:
 	save_enemy_positions()
 
 	if dark.get_parent() is CanvasLayer:
-		dark.get_parent().visible = true
+		var cl := dark.get_parent() as CanvasLayer
+		cl.layer = 10
+		cl.follow_viewport_enabled = false
+		cl.visible = true
+		var vp_size := get_viewport_rect().size
+		dark.position = vp_size * 0.5
+		if dark.texture:
+			dark.scale = (vp_size / dark.texture.get_size()) * 1.05
 	dark.visible = true
 	(dark.material as ShaderMaterial).set_shader_parameter("radius",
 	radius_start)
@@ -48,6 +56,11 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(0.1).timeout
 	animate_shader(radius_start, radius_end)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_R:
+		_on_player_died()
 
 
 func animate_shader(from: float, to: float) -> void:
@@ -84,7 +97,11 @@ func _on_player_died() -> void:
 
 	# Убиваем всех врагов
 	kill_all_enemies()
-	
+
+	# Микро-хитстоп при смерти
+	Engine.time_scale = 0.05
+	await get_tree().create_timer(0.06, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 	# Закрываем экран
 	await animate_shader(radius_end, radius_start)
@@ -235,3 +252,7 @@ func _on_mirror_flip_flip_mirror(body: Node2D) -> void:
 	#player.velocity.y = 0
 	
 	player.flip()
+
+
+func _on_enemy_died() -> void:
+	pass # Replace with function body.

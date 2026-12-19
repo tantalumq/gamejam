@@ -1,21 +1,18 @@
 [gd_scene format=3 uid="uid://d3huupmg5a75n"]
 
 [ext_resource type="Script" uid="uid://ie2legse3vgo" path="res://scripts/level_exit.gd" id="1_lpw2s"]
+[ext_resource type="Texture2D" uid="uid://bfu3j0hmfniq8" path="res://assets/sprites/Mirrors/Mirror_Gold.png" id="2_3xln6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvabn"]
-size = Vector2(12, 20)
+size = Vector2(10, 21)
 
 [node name="LevelExit" type="Area2D" unique_id=1790566953]
 script = ExtResource("1_lpw2s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=845879204]
-position = Vector2(0, 1)
+position = Vector2(0, 1.5)
 scale = Vector2(0.99999994, 1)
 shape = SubResource("RectangleShape2D_tvabn")
 
-[node name="Polygon2d" type="Polygon2D" parent="." unique_id=1489902761]
-position = Vector2(-6, -9)
-scale = Vector2(11.437502, 6.666667)
-color = Color(1, 0, 1, 1)
-texture_scale = Vector2(10, 10)
-polygon = PackedVector2Array(0, 0, 1.0491802, 0, 1.0491802, 2.9999998, 0, 2.9999998)
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1472302680]
+texture = ExtResource("2_3xln6")

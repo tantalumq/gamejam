@@ -16,7 +16,7 @@ func _on_body_entered(body: Node2D) -> void:
 		set_deferred("monitorable", false)
 
 
-func _on_level_x_restart() -> void:
+func _on_lvl_1_restart() -> void:
 	$"../TileMap2".visible = true
 	$"../TileMap2".collision_enabled = true
 

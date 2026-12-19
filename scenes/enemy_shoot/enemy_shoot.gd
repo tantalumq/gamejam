@@ -4,9 +4,9 @@ class_name Enemy
 signal died
 var scene = preload("res://scenes/enemy_shoot/shoot.tscn")
 @export_group("Настройки движения")
-@export var move_speed: float = 300.0
-@export var jump_velocity: float = -400.0
-@export var gravity: float = 980.0
+var move_speed: float = 300.0
+var jump_velocity: float = -450.0
+var gravity: float = 980.0
 
 @export_group("Управление")
 @export var jump_action: StringName = &"jump_2d"
@@ -205,6 +205,8 @@ func respawn() -> void:
 func lock_controls() -> void:
 	controls_locked = true
 	velocity = Vector2.ZERO
+	if active_sprite:
+		active_sprite.play(&"Idle")
 
 # Разблокировка управления
 func unlock_controls() -> void:
