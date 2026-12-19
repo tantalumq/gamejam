@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://ogp86fpurl1n"]
+
+[ext_resource type="Script" uid="uid://yqdt4lw7yyex" path="res://scenes/settings.gd" id="1_r6d6q"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_6wm04"]
+[ext_resource type="FontFile" uid="uid://cgpafm40ppucl" path="res://fonts/ft_RUBIKDIRT-REGULAR.TTF" id="3_6wm04"]
+
+[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left") groups=["Settings"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r6d6q")
+button_jump = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump")
+button_right = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right")
+button_left = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1626380695]
+position = Vector2(964.50006, 550.5)
+scale = Vector2(15.023438, 8.4453125)
+texture = ExtResource("2_6wm04")
+
+[node name="TextureRect" type="Sprite2D" parent="." unique_id=1175844793]
+position = Vector2(159.99998, 90.49999)
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1473180030]
+layout_mode = 0
+offset_left = 27.000015
+offset_top = 6.0
+offset_right = 1894.0
+offset_bottom = 1052.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=2005735436]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=1072238606]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=364844407]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1849151368]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Прыжок: "
+
+[node name="Button_Jump" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1933392933]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "D"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1306555402]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1221672079]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Вправо: "
+
+[node name="Button_Right" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=114679825]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "D"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1471733019]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=310513752]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Влево:"
+
+[node name="Button_Left" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1778018156]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "D"
+
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump" to="." method="_on_button_jump_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right" to="." method="_on_button_right_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left" to="." method="_on_button_left_pressed"]
