@@ -22,6 +22,7 @@ var player1_pos: Vector2
 
 
 var is_transitioning: bool = false
+var is_red_world: bool = false
 var enemy_spawn_positions: Dictionary = {}
 
 signal restart
@@ -31,7 +32,7 @@ func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	player1_pos = player1.global_position
 	call_deferred("set_world", start_red_world)
-	if tilemap_blue and tilemap_red:
+	if _uses_separate_physics_layers():
 		var start_layer := 2 if start_red_world else 1
 		player1.collision_layer = start_layer
 		player1.collision_mask = start_layer
@@ -64,6 +65,8 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
 		_on_player_died()
+	if event.is_action_pressed("esc"):
+		create_scene("res://scenes/pause.tscn")
 
 
 func animate_shader(from: float, to: float) -> void:
@@ -116,7 +119,7 @@ func _on_player_died() -> void:
 	
 	# Возвращаем игрока
 	player1.global_position = player1_pos
-	if tilemap_blue and tilemap_red:
+	if _uses_separate_physics_layers():
 		var start_layer := 2 if start_red_world else 1
 		player1.collision_layer = start_layer
 		player1.collision_mask = start_layer
@@ -193,12 +196,18 @@ func complete_level(next_level: PackedScene) -> void:
 		unlock_all_controls()
 
 
+func _uses_separate_physics_layers() -> bool:
+	if not tilemap_blue or not tilemap_red or not tilemap_red.tile_set:
+		return false
+	return tilemap_red.tile_set.get_physics_layers_count() > 0 and tilemap_red.tile_set.get_physics_layer_collision_layer(0) == 2
+
+
 func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
 	if not (body is CollisionObject2D):
 		return
 
-	# Переключаем физические слои только если есть оба мира со своими полами
-	if tilemap_blue and tilemap_red:
+	# Переключаем физические слои только если красный мир реально на 2-м слое
+	if _uses_separate_physics_layers():
 		body.collision_layer = 2
 		body.collision_mask = 2
 
@@ -208,6 +217,7 @@ func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
 
 
 func set_world(red_active: bool) -> void:
+	is_red_world = red_active
 	if tilemap_red:
 		tilemap_red.visible = not red_active
 		tilemap_red.set_collision_enabled(not red_active)
@@ -230,8 +240,8 @@ func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
 	if not (body is CollisionObject2D):
 		return
 
-	# Переключаем физические слои только если есть оба мира со своими полами
-	if tilemap_blue and tilemap_red:
+	# Переключаем физические слои только если красный мир реально на 2-м слое
+	if _uses_separate_physics_layers():
 		body.collision_layer = 1
 		body.collision_mask = 1
 
@@ -270,3 +280,13 @@ func _remove_shoot_nodes_recursive(parent: Node) -> void:
 			child.queue_free()
 		else:
 			_remove_shoot_nodes_recursive(child)
+
+func create_scene(scene_path: String) -> void:
+	var scene := load(scene_path) as PackedScene
+
+	if scene:
+		var canvas_layer := CanvasLayer.new()
+		canvas_layer.layer = 2
+		add_child(canvas_layer)
+
+		canvas_layer.add_child(scene.instantiate())

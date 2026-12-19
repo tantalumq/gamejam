@@ -119,6 +119,8 @@ func _on_detector_body_entered(body: Node2D) -> void:
 
 	while current_node:
 		if current_node.is_in_group("Enemy"):
+			if "is_dead" in current_node and current_node.is_dead:
+				return
 			die()
 			return
 
@@ -133,6 +135,8 @@ func die() -> void:
 		active_sprite.hide()
 	if death_particles:
 		death_particles.restart()
+	if collision:
+		collision.set_deferred("disabled", true)
 	detector.set_deferred("monitoring", false)
 	detector.set_deferred("monitorable", false)
 	
@@ -149,6 +153,8 @@ func respawn() -> void:
 		active_sprite.show()
 		active_sprite.scale = Vector2.ONE
 		active_sprite.play(&"Idle")
+	if collision:
+		collision.set_deferred("disabled", false)
 	detector.set_deferred("monitoring", true)
 	detector.set_deferred("monitorable", true)
 

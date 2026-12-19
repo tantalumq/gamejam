@@ -180,6 +180,9 @@ func die() -> void:
 	is_dead = true
 	velocity = Vector2.ZERO
 
+	if collision:
+		collision.set_deferred("disabled", true)
+
 	if detector:
 		detector.set_deferred("monitoring", false)
 		detector.set_deferred("monitorable", false)
@@ -196,6 +199,9 @@ func respawn() -> void:
 
 	velocity = Vector2.ZERO
 	is_dead = false
+
+	if collision:
+		collision.set_deferred("disabled", false)
 
 	if detector:
 		detector.set_deferred("monitoring", true)
