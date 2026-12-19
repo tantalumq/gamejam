@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://do5cbh7gr4lko" path="res://scenes/Mirrors/mirror_flip.tscn" id="8_qc6sk"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_nhnjt"]
 [ext_resource type="PackedScene" uid="uid://dnrh5logc7ctw" path="res://scenes/pressure_plate.tscn" id="9_w6r4y"]
+[ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="10_j8ivo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("5_6tgja")
@@ -79,5 +80,11 @@ position = Vector2(344, 69)
 scale = Vector2(-2, -2)
 stay_pressed = true
 walls_to_hide = [NodePath("../TileMap")]
+
+[node name="Image" type="Sprite2D" parent="." unique_id=139924020]
+z_index = -2
+position = Vector2(321.45313, 244.5)
+scale = Vector2(1.7395834, 1.7395834)
+texture = ExtResource("10_j8ivo")
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
