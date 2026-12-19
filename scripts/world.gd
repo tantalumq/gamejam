@@ -84,12 +84,16 @@ func _on_player_died() -> void:
 	# Закрываем экран
 	await animate_shader(radius_end, radius_start)
 
+	# Возвращаем врагов
+	respawn_enemies()
+	
+	await get_tree().create_timer(0.1).timeout
+	
 	# Возвращаем игрока
 	player1.global_position = player1_pos
 	player1.respawn()
 
-	# Возвращаем врагов
-	respawn_enemies()
+
 	
 	restart.emit()
 
