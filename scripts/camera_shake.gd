@@ -12,6 +12,10 @@ var _shake_decay: float = 20.0
 
 func _ready() -> void:
 	add_to_group("Camera")
+	make_current()
+	reset_smoothing()
+	reset_physics_interpolation()
+	force_update_scroll()
 	if shake_on_death:
 		call_deferred("_connect_player_death")
 

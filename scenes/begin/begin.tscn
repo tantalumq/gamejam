@@ -1,0 +1,357 @@
+[gd_scene format=3 uid="uid://l6wv0gp2u6ag"]
+
+[ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="1_fojrt"]
+[ext_resource type="Texture2D" uid="uid://c8vmnqfl2d70o" path="res://assets/textures/banners/img_begin.png" id="1_l8mcf"]
+[ext_resource type="FontFile" uid="uid://qmo05ddv0uei" path="res://fonts/ft_deltarunecyrillic.ttf" id="2_em7bw"]
+[ext_resource type="Script" uid="uid://cbti4dyw7d4u6" path="res://scenes/begin/image.gd" id="2_wgxqb"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="3_tj1h5"]
+[ext_resource type="AudioStream" uid="uid://p48thkkp1snd" path="res://scenes/begin/begin.mp3" id="4_em7bw"]
+[ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="6_wgxqb"]
+
+[sub_resource type="Shader" id="Shader_tj1h5"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+
+// Center of the circular effect in UV coordinates
+uniform vec2 center = vec2(0.5, 0.5);
+// Max radius of the effect
+uniform float radius: hint_range(0.0, 10.0) = 0.45;
+// Size of the pixel blocks used for quantization
+uniform float pixel_size : hint_range(1.0, 100.0, 1.0) = 8.0;
+// Resolution of the viewport/texture
+uniform vec2 resolution = vec2(400.0, 400.0);
+// Offset between the two dither circles even/odd numbers look vastly different
+uniform vec2 dither_offset = vec2(2.0, 0.0);
+// Size of the dither matrix to use (2x2, 4x4, or 8x8)
+uniform int bayer_size : hint_enum(\"2x2\", \"4x4\", \"8x8\") = 2;
+// Whether to interpolate and blend values resulting blending the color with transparent values
+uniform bool interpolate = true;
+// Invert the effect (hide inside vs hide outside)
+uniform bool invert = false;
+// Controls how quickly the dither pattern density changes
+uniform float falloff: hint_range(0.1, 10.0) = 2.5;
+// The output color for the dithered area
+uniform vec4 color: source_color = vec4(0.0, 0.0, 0.0, 1.0);
+
+const int bayer2[4] = {
+	0, 2,
+	3, 1
+};
+
+const int bayer4[16] = {
+	0, 8, 2, 10,
+	12, 4, 14, 6,
+	3, 11, 1, 9,
+	15, 7, 13, 5
+};
+
+const int bayer8[64] = {
+	0, 32,  8, 40,  2, 34, 10, 42,
+	48, 16, 56, 24, 50, 18, 58, 26,
+	12, 44,  4, 36, 14, 46,  6, 38,
+	60, 28, 52, 20, 62, 30, 54, 22,
+	3, 35, 11, 43,  1, 33,  9, 41,
+	51, 19, 59, 27, 49, 17, 57, 25,
+	15, 47,  7, 39, 13, 45,  5, 37,
+	63, 31, 55, 23, 61, 29, 53, 21
+};
+
+float get_bayer2(vec2 coord) {
+	int x = int(mod(coord.x, 2.0));
+	int y = int(mod(coord.y, 2.0));
+	int index = y * 2 + x;
+	return (float(bayer2[index]) + 0.5) / 4.0;
+}
+
+float get_bayer4(vec2 coord) {
+	int x = int(mod(coord.x, 4.0));
+	int y = int(mod(coord.y, 4.0));
+	int index = y * 4 + x;
+	return (float(bayer4[index]) + 0.5) / 16.0;
+}
+
+float get_bayer8(vec2 coord) {
+	int x = int(mod(coord.x, 8.0));
+	int y = int(mod(coord.y, 8.0));
+	int index = y * 8 + x;
+	return (float(bayer8[index]) + 0.5) / 64.0;
+}
+
+float get_dither(vec2 uv, vec2 step_size) {
+	vec2 bayer_coord = floor(uv / step_size + 1.0e-5);
+	vec2 grid_uv = bayer_coord * step_size + step_size * 0.5;
+	float dist = distance(grid_uv, center);
+	float t = pow(clamp(dist / radius, 0.0, 1.0), falloff);
+	float threshold;
+	if (bayer_size == 0) {
+		threshold = get_bayer2(bayer_coord);
+	} else if (bayer_size == 1) {
+		threshold = get_bayer4(bayer_coord);
+	} else {
+		threshold = get_bayer8(bayer_coord);
+	}
+	return step(threshold, 1.0 - t);
+}
+
+float get_mask(vec2 uv, vec2 step_size, vec2 offset) {
+	float d1 = get_dither(uv, step_size);
+	float d2 = get_dither(uv - offset, step_size);
+	return max(d1, d2);
+}
+
+void fragment() {
+	vec2 uv_step = pixel_size / resolution;
+	vec2 raw_offset_uv = round(dither_offset) * uv_step;
+	vec2 effective_offset = interpolate ? raw_offset_uv * 0.5 : raw_offset_uv;
+	vec2 centered_uv = UV + effective_offset * 0.5;
+	float dither;
+	if (interpolate) {
+		vec2 sub_step = uv_step * 0.5;
+		vec2 quantized_uv = floor(centered_uv / uv_step) * uv_step;
+
+		vec2 q1 = vec2(uv_step.x * 0.25, uv_step.y * 0.25);
+		vec2 q3 = vec2(uv_step.x * 0.75, uv_step.y * 0.75);
+
+		float v1 = get_mask(quantized_uv + q1, sub_step, effective_offset);
+		float v2 = get_mask(quantized_uv + vec2(q3.x, q1.y), sub_step, effective_offset);
+		float v3 = get_mask(quantized_uv + vec2(q1.x, q3.y), sub_step, effective_offset);
+		float v4 = get_mask(quantized_uv + q3, sub_step, effective_offset);
+
+		dither = (v1 + v2 + v3 + v4) * 0.25;
+	} else {
+		vec2 quantized_uv = floor(centered_uv / uv_step) * uv_step;
+		dither = get_mask(quantized_uv, uv_step, effective_offset);
+	}
+
+	COLOR = vec4(color.rgb, invert ? (1.0 - dither) * color.a : dither * color.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xn6b6"]
+shader = SubResource("Shader_tj1h5")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/radius = 0.0
+shader_parameter/pixel_size = 8.0
+shader_parameter/resolution = Vector2(400, 400)
+shader_parameter/dither_offset = Vector2(2, 0)
+shader_parameter/bayer_size = 2
+shader_parameter/interpolate = true
+shader_parameter/invert = true
+shader_parameter/falloff = 2.5
+shader_parameter/color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_fojrt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ImgBegin:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ImgBegin:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(960, 540)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ImgBegin:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:material:shader_parameter/radius")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wgxqb"]
+resource_name = "begin"
+length = 15.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ImgBegin:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.01, 13.633333, 14.673333),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.09, 5.59, 13.643333, 14.673333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 5.38, 6.17, 13.643333, 14.673333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ImgBegin:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.46),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(960, -500), Vector2(960, 540)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ImgBegin:scale")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.46, 2.96),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.34), Vector2(1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite2D:material:shader_parameter/radius")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(13.703333, 14.673333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.5000000712500001]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7jlu2"]
+_data = {
+&"RESET": SubResource("Animation_fojrt"),
+&"begin": SubResource("Animation_wgxqb")
+}
+
+[node name="begin" type="Node2D" unique_id=1550479915]
+
+[node name="Image" type="Sprite2D" parent="." unique_id=987550599]
+position = Vector2(965.04694, 761.5)
+scale = Vector2(5.260417, 5.2604165)
+texture = ExtResource("1_fojrt")
+script = ExtResource("2_wgxqb")
+
+[node name="Label3" type="Label" parent="." unique_id=714433024]
+offset_left = 503.0
+offset_top = 66.0
+offset_right = 1415.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("3_tj1h5")
+theme_override_font_sizes/font_size = 108
+text = "Mirror obstacle"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=520374164]
+visible = false
+material = SubResource("ShaderMaterial_xn6b6")
+position = Vector2(966.49994, 539)
+scale = Vector2(121.06249, 67.62501)
+texture = ExtResource("6_wgxqb")
+
+[node name="ImgBegin" type="Sprite2D" parent="." unique_id=953127424]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(960, 540)
+texture = ExtResource("1_l8mcf")
+
+[node name="Label" type="Label" parent="." unique_id=1888064208]
+modulate = Color(1, 1, 1, 0)
+offset_top = 830.0
+offset_right = 1920.0
+offset_bottom = 1088.0
+theme_override_fonts/font = ExtResource("2_em7bw")
+theme_override_font_sizes/font_size = 63
+text = "Принимали участие"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1407119324]
+modulate = Color(1, 1, 1, 0)
+offset_top = 920.0
+offset_right = 1920.0
+offset_bottom = 1086.0
+theme_override_fonts/font = ExtResource("3_tj1h5")
+theme_override_font_sizes/font_size = 63
+text = "Дмитрий Игоревич и Дмитрий Игоревич
+Павел тоже участвовал"
+horizontal_alignment = 1
+
+[node name="begin" type="AnimationPlayer" parent="." unique_id=1211838804]
+libraries/ = SubResource("AnimationLibrary_7jlu2")
+autoplay = &"begin"
+speed_scale = 2.17
+
+[node name="Begin" type="AudioStreamPlayer" parent="." unique_id=1165524228]
+stream = ExtResource("4_em7bw")
+autoplay = true
