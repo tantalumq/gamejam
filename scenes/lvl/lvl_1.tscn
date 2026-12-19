@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="3_3w3p1"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_ghd42"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_0helg"]
+[ext_resource type="Script" uid="uid://dqgb8bn7n4e0e" path="res://scenes/lvl/first_tip.gd" id="6_hmoig"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="7_0pd6u"]
 [ext_resource type="PackedScene" uid="uid://oh1sfpgwixp2" path="res://scenes/lvl/lvl_2.tscn" id="7_cw8ei"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="7_ghd42"]
@@ -51,12 +52,25 @@ texture = ExtResource("2_0helg")
 
 [node name="Label" type="Label" parent="." unique_id=209030625]
 texture_filter = 1
-offset_top = 62.0
-offset_right = 626.0
-offset_bottom = 374.0
+offset_top = 2.0
+offset_right = 195.0
+offset_bottom = 230.0
 theme_override_fonts/font = ExtResource("7_0pd6u")
-theme_override_font_sizes/font_size = 38
-text = "Двигаемся - (←, →, ↑,)"
+theme_override_font_sizes/font_size = 20
+text = "Управление"
+horizontal_alignment = 1
+script = ExtResource("6_hmoig")
+
+[node name="Label2" type="Label" parent="." unique_id=19892585]
+texture_filter = 1
+offset_left = 429.0
+offset_top = 1.0
+offset_right = 624.0
+offset_bottom = 229.0
+theme_override_fonts/font = ExtResource("7_0pd6u")
+theme_override_font_sizes/font_size = 20
+text = "Твой клон - не
+ твой друг"
 horizontal_alignment = 1
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_0helg")]
