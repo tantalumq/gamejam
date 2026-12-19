@@ -7,7 +7,7 @@
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="6_vb5vk"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="7_i7m1m"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="8_yyglf"]
-[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_2.tscn" id="9_d63ta"]
+[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="9_d63ta"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="10_tuqr8"]
 [ext_resource type="PackedScene" uid="uid://ulyu5ldwowl3" path="res://scenes/Mirrors/mirror_red.tscn" id="10_u7i5m"]
 
@@ -87,4 +87,5 @@ theme_override_font_sizes/font_size = 38
 text = "Двигаемся - (←, →, ↑,)"
 horizontal_alignment = 1
 
+[connection signal="red_mirror_player" from="MirrorRed" to="." method="_on_mirror_red_red_mirror_player"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]

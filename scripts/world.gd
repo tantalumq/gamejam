@@ -18,6 +18,7 @@ var player1_pos: Vector2
 @export_group("Узлы")
 @export var tilemap_blue: TileMapLayer
 @export var tilemap_red: TileMapLayer
+@export var start_red_world: bool = false
 
 
 var is_transitioning: bool = false
@@ -28,7 +29,11 @@ signal restart
 
 func _ready() -> void:
 	player1_pos = player1.global_position
-	set_world(false)
+	call_deferred("set_world", start_red_world)
+	if tilemap_blue and tilemap_red:
+		var start_layer := 2 if start_red_world else 1
+		player1.collision_layer = start_layer
+		player1.collision_mask = start_layer
 	save_enemy_positions()
 
 	if dark.get_parent() is CanvasLayer:
@@ -86,6 +91,11 @@ func _on_player_died() -> void:
 
 	# Возвращаем игрока
 	player1.global_position = player1_pos
+	if tilemap_blue and tilemap_red:
+		var start_layer := 2 if start_red_world else 1
+		player1.collision_layer = start_layer
+		player1.collision_mask = start_layer
+	set_world(start_red_world)
 	player1.respawn()
 
 	# Возвращаем врагов
@@ -162,53 +172,45 @@ func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
 	if not (body is CollisionObject2D):
 		return
 
-	# Переключаем физические слои
-	body.collision_layer = 2
-	body.collision_mask = 2
+	# Переключаем физические слои только если есть оба мира со своими полами
+	if tilemap_blue and tilemap_red:
+		body.collision_layer = 2
+		body.collision_mask = 2
 
-	# Переключаем прозрачность миров (только для игрока)
+	# Переключаем миры и шипы (только для игрока)
 	if body == player1:
 		set_world(true)
 
-func set_world(red_active: bool) -> void:
-	if not tilemap_blue or not tilemap_red:
-		return
 
-	if red_active:
-		tilemap_red.show()
-		tilemap_red.set_collision_enabled(true)
-		tilemap_blue.hide()
-		tilemap_blue.set_collision_enabled(false)
-				# Красный мир активен
-		#tilemap_red.modulate.a8 = 255
-		#tilemap_blue.modulate.a8 = 125
-#
-		## Прозрачный мир рисуется поверх
-		#tilemap_red.z_index = -2
-		#tilemap_blue.z_index = -1
-	else:
-		tilemap_blue.show()
-		tilemap_blue.set_collision_enabled(true)
-		tilemap_red.hide()
-		tilemap_red.set_collision_enabled(false)
-		# Синий мир активен
-		#tilemap_blue.modulate.a8 = 255
-		#tilemap_red.modulate.a8 = 125
-#
-		## Прозрачный мир рисуется поверх
-		#tilemap_blue.z_index = -2
-		#tilemap_red.z_index = -1
+func set_world(red_active: bool) -> void:
+	if tilemap_red:
+		tilemap_red.visible = not red_active
+		tilemap_red.set_collision_enabled(not red_active)
+		_set_tilemap_spikes_active(tilemap_red, not red_active)
+
+	if tilemap_blue:
+		tilemap_blue.visible = red_active
+		tilemap_blue.set_collision_enabled(red_active)
+		_set_tilemap_spikes_active(tilemap_blue, red_active)
+
+
+func _set_tilemap_spikes_active(tilemap: TileMapLayer, active: bool) -> void:
+	for child in tilemap.get_children():
+		if child is Area2D:
+			child.set_deferred("monitoring", active)
+			child.set_deferred("monitorable", active)
 
 
 func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
 	if not (body is CollisionObject2D):
 		return
 
-	# Переключаем физические слои
-	body.collision_layer = 1
-	body.collision_mask = 1
+	# Переключаем физические слои только если есть оба мира со своими полами
+	if tilemap_blue and tilemap_red:
+		body.collision_layer = 1
+		body.collision_mask = 1
 
-	# Переключаем прозрачность миров (только для игрока)
+	# Переключаем миры и шипы (только для игрока)
 	if body == player1:
 		set_world(false)
 
