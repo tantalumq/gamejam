@@ -123,3 +123,20 @@ func unlock_all_controls() -> void:
 	for enemy in enemies:
 		if is_instance_valid(enemy) and enemy.has_method("unlock_controls"):
 			enemy.unlock_controls()
+
+
+func complete_level(next_level: PackedScene) -> void:
+	if is_transitioning:
+		return
+
+	is_transitioning = true
+	lock_all_controls()
+
+	await animate_shader(radius_end, radius_start)
+
+	if next_level:
+		get_tree().change_scene_to_packed(next_level)
+	else:
+		push_warning("LevelExit: next_level не назначен!")
+		is_transitioning = false
+		unlock_all_controls()
