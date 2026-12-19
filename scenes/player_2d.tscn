@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://beee4w6q1cjxh"]
+
+[ext_resource type="Script" uid="uid://dabmemhjfcr0h" path="res://scripts/player_2d.gd" id="1_kjwfp"]
+[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_sxvnq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7fikk"]
+size = Vector2(20, 36.375)
+
+[node name="Player2D" type="CharacterBody2D" node_paths=PackedStringArray("sprite", "collision")]
+script = ExtResource("1_kjwfp")
+sprite = NodePath("Sprite2D")
+collision = NodePath("CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.2, 0.3)
+texture = ExtResource("2_sxvnq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1.1875)
+shape = SubResource("RectangleShape2D_7fikk")
+debug_color = Color(0.942514, 1.13589e-05, 0.605794, 0.42)
