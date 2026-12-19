@@ -4,6 +4,14 @@ extends Node2D
 @export var settings: PackedScene
 
 var sound = load("res://scenes/begin/background.mp3")
+
+
+func _ready() -> void:
+	var level_music := get_tree().root.get_node_or_null("LevelMusicPlayer")
+	if level_music:
+		level_music.queue_free()
+
+
 func _on_play_button_pressed() -> void:
 	if level:
 		get_tree().change_scene_to_packed(level)

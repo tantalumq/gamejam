@@ -30,6 +30,7 @@ signal restart
 
 func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.BLACK)
+	_ensure_level_music()
 	player1_pos = player1.global_position
 	call_deferred("set_world", start_red_world)
 	if _uses_separate_physics_layers():
@@ -69,6 +70,27 @@ func _input(event: InputEvent) -> void:
 		_on_player_died()
 	if event.is_action_pressed("esc"):
 		create_scene("res://scenes/pause.tscn")
+
+
+func _ensure_level_music() -> void:
+	var root := get_tree().root
+	var music := root.get_node_or_null("LevelMusicPlayer") as AudioStreamPlayer
+	if music:
+		if not music.playing:
+			music.play()
+		return
+
+	music = AudioStreamPlayer.new()
+	music.name = "LevelMusicPlayer"
+	music.process_mode = Node.PROCESS_MODE_ALWAYS
+	var stream := load("res://scenes/bb.mp3")
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	music.stream = stream
+	if AudioServer.get_bus_index("Music") != -1:
+		music.bus = &"Music"
+	root.add_child.call_deferred(music)
+	music.call_deferred("play")
 
 
 func animate_shader(from: float, to: float) -> void:
