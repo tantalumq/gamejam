@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ulyu5ldwowl3"]
+
+[ext_resource type="Texture2D" uid="uid://c4lwtebphoxa2" path="res://assets/sprites/Mirrors/Mirror_Red.png" id="1_fmo46"]
+[ext_resource type="Script" uid="uid://c5dy0ugbfpfh8" path="res://scenes/Mirrors/mirror_red.gd" id="1_qdbn2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qdbn2"]
+size = Vector2(6, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0crnx"]
+size = Vector2(20, 2)
+
+[node name="MirrorRed" type="Node2D" unique_id=381449240]
+script = ExtResource("1_qdbn2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1667091077]
+texture = ExtResource("1_fmo46")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=268237559]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=319854439]
+position = Vector2(0, 1.5)
+shape = SubResource("RectangleShape2D_qdbn2")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=7672322]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1375483582]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_0crnx")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

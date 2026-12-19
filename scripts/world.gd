@@ -15,12 +15,17 @@ extends Node2D
 @export_group("Враги")
 @export var enemies: Array[CharacterBody2D] = []
 
+@export_group("Узлы")
+@export var tilemap_blue: TileMapLayer
+@export var tilemap_red: TileMapLayer
+
 
 var is_transitioning: bool = false
 var enemy_spawn_positions: Dictionary = {}
 
 
 func _ready() -> void:
+	set_world(false)
 	save_enemy_positions()
 
 	dark.visible = true
@@ -140,3 +145,45 @@ func complete_level(next_level: PackedScene) -> void:
 		push_warning("LevelExit: next_level не назначен!")
 		is_transitioning = false
 		unlock_all_controls()
+
+
+func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
+	if body != player1:
+		return
+
+	# Переключаем физические слои
+	body.collision_layer = 2
+	body.collision_mask = 2
+
+	# Переключаем прозрачность миров
+	set_world(true)
+
+func set_world(red_active: bool) -> void:
+	if red_active:
+		# Красный мир активен
+		tilemap_red.modulate.a8 = 255
+		tilemap_blue.modulate.a8 = 125
+
+		# Прозрачный мир рисуется поверх
+		tilemap_red.z_index = -2
+		tilemap_blue.z_index = -1
+	else:
+		# Синий мир активен
+		tilemap_blue.modulate.a8 = 255
+		tilemap_red.modulate.a8 = 125
+
+		# Прозрачный мир рисуется поверх
+		tilemap_blue.z_index = -2
+		tilemap_red.z_index = -1
+
+
+func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
+	if body != player1:
+		return
+
+	# Переключаем физические слои
+	body.collision_layer = 1
+	body.collision_mask = 1
+
+	# Переключаем прозрачность миров
+	set_world(false)
