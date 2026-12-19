@@ -4,7 +4,6 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="2_hrf72"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="3_r2krp"]
 [ext_resource type="PackedScene" uid="uid://c0f5wlxy0flwf" path="res://scenes/enemy_shoot/enemy_shoot.tscn" id="4_6namc"]
-[ext_resource type="PackedScene" uid="uid://dx6r65t1flive" path="res://scenes/enemy_shoot/shoot.tscn" id="5_hrf72"]
 
 [sub_resource type="GDScript" id="GDScript_s7cis"]
 script/source = "extends Node2D
@@ -154,7 +153,9 @@ rendering_quadrant_size = 8
 [node name="Player" parent="." unique_id=1886080669 groups=["Player"] instance=ExtResource("2_hrf72")]
 position = Vector2(31, 145)
 move_speed = 100.0
-coyote_time = 0.1
+jump_velocity = -301.0
+gravity = 850.0
+coyote_time = 0.2
 jump_buffer_time = 0.1
 
 [node name="enemy_shoot" parent="." unique_id=1389728824 instance=ExtResource("4_6namc")]
@@ -174,6 +175,3 @@ texture = ExtResource("1_tdlq3")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1833070707]
 position = Vector2(160, 90)
 zoom = Vector2(6, 6)
-
-[node name="box" parent="." unique_id=1813141873 instance=ExtResource("5_hrf72")]
-position = Vector2(214, 31)

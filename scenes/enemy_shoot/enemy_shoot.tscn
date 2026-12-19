@@ -29,12 +29,12 @@ position = Vector2(-129.5, 0)
 shape = SubResource("RectangleShape2D_sen4i")
 
 [node name="1" type="Marker2D" parent="." unique_id=1880826455]
-position = Vector2(-11, -4)
+position = Vector2(-11, -10)
 
 [node name="2" type="Marker2D" parent="." unique_id=2118779962]
 position = Vector2(-11, 0)
 
 [node name="3" type="Marker2D" parent="." unique_id=198704916]
-position = Vector2(-11, 5)
+position = Vector2(-11, 10)
 
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
