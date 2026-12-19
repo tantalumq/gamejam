@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://l6wv0gp2u6ag"]
 
+[ext_resource type="Shader" uid="uid://detjgu2otwj7w" path="res://scenes/begin/begin.gdshader" id="1_7jlu2"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="1_fojrt"]
 [ext_resource type="Texture2D" uid="uid://c8vmnqfl2d70o" path="res://assets/textures/banners/img_begin.png" id="1_l8mcf"]
 [ext_resource type="FontFile" uid="uid://qmo05ddv0uei" path="res://fonts/ft_deltarunecyrillic.ttf" id="2_em7bw"]
@@ -7,6 +8,19 @@
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="3_tj1h5"]
 [ext_resource type="AudioStream" uid="uid://p48thkkp1snd" path="res://scenes/begin/begin.mp3" id="4_em7bw"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="6_wgxqb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8mpcr"]
+shader = ExtResource("1_7jlu2")
+shader_parameter/line_color = Color(0.039, 0.071, 0.961, 1)
+shader_parameter/vanishing_point = Vector2(0.5, 0.15)
+shader_parameter/depth_gradient = 5.0
+shader_parameter/v_line_density = 50.0
+shader_parameter/v_line_sin_cutoff = 0.9
+shader_parameter/h_line_density = 50.0
+shader_parameter/h_line_sin_cutoff = 0.9
+shader_parameter/h_line_scroll_rate = -0.02
+shader_parameter/horizon_y_uv = 0.25
+shader_parameter/fade_horizon_y_uv = 0.75
 
 [sub_resource type="Shader" id="Shader_tj1h5"]
 code = "shader_type canvas_item;
@@ -288,7 +302,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(13.703333, 14.673333),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0, 1.5000000712500001]
+"values": [0.0, 1.50000007125]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_7jlu2"]
@@ -299,9 +313,15 @@ _data = {
 
 [node name="begin" type="Node2D" unique_id=1550479915]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=559905050]
+offset_right = 1933.0
+offset_bottom = 1082.0
+color = Color(0.38480824, 0.053020313, 0.40784314, 1)
+
 [node name="Image" type="Sprite2D" parent="." unique_id=987550599]
-position = Vector2(965.04694, 761.5)
-scale = Vector2(5.260417, 5.2604165)
+material = SubResource("ShaderMaterial_8mpcr")
+position = Vector2(965.04694, 537.5)
+scale = Vector2(5.260417, 3.7048607)
 texture = ExtResource("1_fojrt")
 script = ExtResource("2_wgxqb")
 
