@@ -313,7 +313,7 @@ scale = Vector2(2, 2)
 next_level = ExtResource("7_60dln")
 
 [node name="switch" type="Area2D" parent="." unique_id=1920624152]
-position = Vector2(30, 120)
+position = Vector2(83, 259)
 script = ExtResource("8_60dln")
 metadata/_edit_group_ = true
 
