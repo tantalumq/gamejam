@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="4_cewyv"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="5_5r5vf"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="6_xebx4"]
-[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="7_8i0pb"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="8_pvqjp"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_spmg4"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="10_4e31c"]
@@ -68,7 +67,6 @@ zoom = Vector2(3, 3)
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("6_xebx4")]
 position = Vector2(612, 82)
 scale = Vector2(2, 2)
-next_level = ExtResource("7_8i0pb")
 
 [node name="Label" type="Label" parent="." unique_id=155463097]
 visible = false
