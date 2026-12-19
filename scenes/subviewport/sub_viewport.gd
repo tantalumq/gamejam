@@ -18,4 +18,4 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var type = get_meta("type")
 	material.set_shader_parameter("portal_color", portal_colors[type])
-	material.set_shader_parameter("portal_color2", portal_colors[type])
+	material.set_shader_parameter("portal_color2", portal_colors2[type])
