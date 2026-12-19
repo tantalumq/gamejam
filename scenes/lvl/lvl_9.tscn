@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="4_essgt"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="6_vb5vk"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="7_i7m1m"]
+[ext_resource type="PackedScene" uid="uid://bsgqqwwrtw65w" path="res://scenes/camera_2d.tscn" id="8_yjxiv"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="8_yyglf"]
 [ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="9_d63ta"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="10_tuqr8"]
@@ -67,9 +68,8 @@ position = Vector2(319, 183)
 scale = Vector2(40.125, 23.125)
 texture = ExtResource("7_i7m1m")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1114220138]
+[node name="Camera2D" parent="." unique_id=2139004318 instance=ExtResource("8_yjxiv")]
 position = Vector2(320, 180)
-zoom = Vector2(3, 3)
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("8_yyglf")]
 position = Vector2(612, 82)

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="3_3w3p1"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_ghd42"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_0helg"]
+[ext_resource type="PackedScene" uid="uid://bsgqqwwrtw65w" path="res://scenes/camera_2d.tscn" id="5_yyuwu"]
 [ext_resource type="PackedScene" uid="uid://dimqo6uovv3c4" path="res://scenes/lvl/lvl_3.tscn" id="6_ghd42"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="7_ghd42"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="8_oyhdn"]
@@ -46,9 +47,8 @@ position = Vector2(319, 183)
 scale = Vector2(40.125, 23.125)
 texture = ExtResource("2_0helg")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1114220138]
+[node name="Camera2D" parent="." unique_id=2139004318 instance=ExtResource("5_yyuwu")]
 position = Vector2(320, 180)
-zoom = Vector2(3, 3)
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_0helg")]
 position = Vector2(611, 250)
