@@ -11,6 +11,7 @@ func _ready() -> void:
 	var level_music := get_tree().root.get_node_or_null("LevelMusicPlayer")
 	if level_music:
 		level_music.queue_free()
+	SFX.hook_buttons(self)
 
 
 func _on_play_button_pressed() -> void:

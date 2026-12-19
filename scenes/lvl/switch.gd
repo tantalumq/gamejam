@@ -3,6 +3,7 @@ extends Area2D
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") or body.is_in_group("Enemy"):
+		SFX.play_button(get_tree(), true)
 		$"../TileMap2".visible = false
 		$"../TileMap2".collision_enabled = false
 

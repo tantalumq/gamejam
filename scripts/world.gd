@@ -91,6 +91,7 @@ func _ensure_level_music() -> void:
 	music = AudioStreamPlayer.new()
 	music.name = "LevelMusicPlayer"
 	music.process_mode = Node.PROCESS_MODE_ALWAYS
+	music.volume_db = -6.0
 	music.stream = target_stream
 	if AudioServer.get_bus_index("Music") != -1:
 		music.bus = &"Music"

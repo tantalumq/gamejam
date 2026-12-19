@@ -15,6 +15,7 @@ var waiting_for_key: bool = false
 
 func _ready() -> void:
 	update_all_buttons()
+	SFX.hook_buttons(self)
 	
 	music_bus_index = AudioServer.get_bus_index("Music")
 

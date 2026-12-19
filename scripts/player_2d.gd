@@ -91,6 +91,8 @@ func _physics_process(delta: float) -> void:
 		jump_buffer_timer = 0.0
 		_squash(Vector2(0.62, 1.42))
 		_emit_jump_particles()
+		if is_in_group("Player"):
+			SFX.play_jump(get_tree())
 
 	# Движение влево и вправо
 	var direction := Input.get_axis(left_action, right_action)
@@ -113,6 +115,8 @@ func _physics_process(delta: float) -> void:
 	if on_floor_now and not _was_on_floor:
 		_squash(Vector2(1.42, 0.62))
 		_emit_jump_particles()
+		if is_in_group("Player"):
+			SFX.play_land(get_tree())
 	_was_on_floor = on_floor_now
 
 
@@ -141,6 +145,7 @@ func die() -> void:
 		active_sprite.hide()
 	if death_particles:
 		death_particles.restart()
+	SFX.play_death(get_tree(), is_in_group("Enemy"))
 	if collision and is_in_group("Enemy"):
 		collision.set_deferred("disabled", true)
 	detector.set_deferred("monitoring", false)

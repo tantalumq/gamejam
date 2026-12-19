@@ -42,6 +42,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if body is Player and body.is_in_group("Player") and not body.is_dead:
 		triggered = true
+		SFX.play_level_complete(get_tree())
 		var level := get_tree().current_scene
 		if level and level.has_method("complete_level"):
 			level.complete_level(next_level)

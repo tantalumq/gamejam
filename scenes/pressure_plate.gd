@@ -49,6 +49,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	if not is_pressed:
 		_set_pressed(true)
+		SFX.play_button(get_tree(), true)
 
 
 func _on_body_exited(body: Node2D) -> void:
@@ -59,6 +60,7 @@ func _on_body_exited(body: Node2D) -> void:
 
 	if bodies_on_plate.is_empty() and is_pressed and not stay_pressed:
 		_set_pressed(false)
+		SFX.play_button(get_tree(), false)
 
 
 func _set_pressed(state: bool) -> void:

@@ -69,6 +69,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		ef.set_meta("type", 2)
 		if body.is_in_group("Player"):
 			get_tree().call_group("Camera", "portal_fx", Color(0.2, 0.55, 1.0, 0.22))
+			SFX.play_portal(get_tree(), 1.15)
 		if delete_after_use:
 			_set_active(false)
 
