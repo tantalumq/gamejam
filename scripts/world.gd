@@ -120,7 +120,7 @@ func _on_player_died() -> void:
 	set_world(start_red_world)
 	player1.respawn()
 
-
+	await get_tree().create_timer(0.1).timeout
 	
 	restart.emit()
 	remove_shoot_nodes()

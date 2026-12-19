@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 # Цикл стрельбы
 func cycle() -> void:
 	while is_inside_tree():
-		if strelok:
+		if strelok and !controls_locked:
 			detect.set_deferred("disabled", false)
 			await get_tree().create_timer(0.05).timeout
 
