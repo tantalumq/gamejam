@@ -315,7 +315,6 @@ theme_override_font_sizes/font_size = 108
 text = "Mirror obstacle"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=520374164]
-visible = false
 material = SubResource("ShaderMaterial_xn6b6")
 position = Vector2(966.49994, 539)
 scale = Vector2(121.06249, 67.62501)
