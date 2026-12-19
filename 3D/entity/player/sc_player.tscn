@@ -1,23 +1,71 @@
 [gd_scene format=3 uid="uid://cltj0xko7k43o"]
 
 [ext_resource type="Script" uid="uid://3q3pyv1hsviw" path="res://3D/entity/player/sc_player.gd" id="1_o40d7"]
+[ext_resource type="Texture2D" uid="uid://b1d57m5f4whmu" path="res://assets/textures/player/img_player.png" id="2_imsnx"]
 
-[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_k30o4"]
-albedo_color = Color(0, 0.6853769, 1, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_k30o4"]
+atlas = ExtResource("2_imsnx")
+region = Rect2(0, 34, 17, 34)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jlacl"]
-material = SubResource("ORMMaterial3D_k30o4")
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4ltc"]
+atlas = ExtResource("2_imsnx")
+region = Rect2(0, 34, 17, 34)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ogrxt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmott"]
+atlas = ExtResource("2_imsnx")
+region = Rect2(17, 34, 17, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0axhw"]
+atlas = ExtResource("2_imsnx")
+region = Rect2(34, 34, 17, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7gss1"]
+atlas = ExtResource("2_imsnx")
+region = Rect2(51, 34, 17, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ragd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k30o4")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4ltc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xmott")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0axhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7gss1")
+}],
+"loop": 1,
+"name": &"move_down",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mop88"]
 
 [node name="player" type="CharacterBody3D" unique_id=1045770669 groups=["player"]]
 script = ExtResource("1_o40d7")
 
-[node name="mesh" type="MeshInstance3D" parent="." unique_id=898442867]
-mesh = SubResource("CapsuleMesh_jlacl")
+[node name="animplayer" type="AnimatedSprite3D" parent="." unique_id=2102064506]
+transform = Transform3D(4.135, 0, 0, 0, 4.135, 0, 0, 0, 4.135, 0, 0, 0)
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_ragd5")
+animation = &"move_down"
+frame_progress = 0.7117703
 
 [node name="colision" type="CollisionShape3D" parent="." unique_id=1213632057]
-shape = SubResource("CapsuleShape3D_ogrxt")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3746652, -0.022338867)
+shape = SubResource("CapsuleShape3D_mop88")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=18450272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54668355, -0.14034045)
