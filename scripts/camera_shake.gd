@@ -20,7 +20,10 @@ func _ready() -> void:
 	_base_zoom = zoom
 	var fx_rect := get_node_or_null("CanvasLayer/ColorRect") as ColorRect
 	if fx_rect and fx_rect.material is ShaderMaterial:
-		_fx_material = fx_rect.material as ShaderMaterial
+		_fx_material = (fx_rect.material as ShaderMaterial).duplicate() as ShaderMaterial
+		fx_rect.material = _fx_material
+		_fx_material.set_shader_parameter("aberration", 0.0)
+		_fx_material.set_shader_parameter("flash_color", Color(1.0, 1.0, 1.0, 0.0))
 	make_current()
 	reset_smoothing()
 	reset_physics_interpolation()

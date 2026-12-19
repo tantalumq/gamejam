@@ -39,13 +39,16 @@ func _ready() -> void:
 
 	if dark.get_parent() is CanvasLayer:
 		var cl := dark.get_parent() as CanvasLayer
+		cl.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+		dark.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		cl.layer = 10
 		cl.follow_viewport_enabled = false
 		cl.visible = true
 		var vp_size := get_viewport_rect().size
 		dark.position = vp_size * 0.5
 		if dark.texture:
-			dark.scale = (vp_size / dark.texture.get_size()) * 1.05
+			dark.scale = (vp_size / dark.texture.get_size()) * 1.2
+		dark.reset_physics_interpolation()
 	dark.visible = true
 	(dark.material as ShaderMaterial).set_shader_parameter("radius",
 	radius_start)
