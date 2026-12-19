@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bcu4iab3ytt6y"
+path="res://.godot/imported/Your Brother... And His Best Friend  Deltarune UST.mp3-54dcfbbbf6b64c9d831b978447409075.mp3str"
+
+[deps]
+
+source_file="res://fonts/Your Brother... And His Best Friend  Deltarune UST.mp3"
+dest_files=["res://.godot/imported/Your Brother... And His Best Friend  Deltarune UST.mp3-54dcfbbbf6b64c9d831b978447409075.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

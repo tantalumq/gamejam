@@ -100,3 +100,18 @@ func die() -> void:
 func respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if is_dead or not is_in_group("Player"):
+		return
+
+	# Проверяем группу врага у объекта или его родителя
+	var current_node: Node = body
+
+	while current_node:
+		if current_node.is_in_group("Enemy"):
+			die()
+			return
+
+		current_node = current_node.get_parent()

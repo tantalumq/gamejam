@@ -6,8 +6,11 @@
 script = ExtResource("1_ljd5v")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=245272352]
+position = Vector2(-4, 4)
+scale = Vector2(0.8, 0.8)
 color = Color(1, 0.48911786, 0.43906564, 1)
-polygon = PackedVector2Array(0, 0, 5, -10, 10, 0)
+polygon = PackedVector2Array(0, 0, 2.4104567, -4.8209133, 5, -10, 10, 0)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=983400474]
-polygon = PackedVector2Array(0, 0, 10, 0, 5, -10)
+position = Vector2(-4, 4)
+polygon = PackedVector2Array(0, 0, 8, 0, 4, -8)

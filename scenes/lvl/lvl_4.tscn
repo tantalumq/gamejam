@@ -6,7 +6,6 @@
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_g101b"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_1vwnx"]
 [ext_resource type="PackedScene" uid="uid://cyv8r7mdp65f7" path="res://scenes/lvl/lvl_5.tscn" id="6_2t01n"]
-[ext_resource type="PackedScene" uid="uid://ftuybvilq1da" path="res://scenes/spike.tscn" id="7_thf3r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rwgxs"]
 texture = ExtResource("2_thf3r")
@@ -52,9 +51,6 @@ rendering_quadrant_size = 8
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("3_1verm")]
 position = Vector2(31, 126)
-move_speed = 100.0
-coyote_time = 0.1
-jump_buffer_time = 0.1
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("3_1verm")]
 modulate = Color(1, 0, 0, 1)
@@ -79,16 +75,5 @@ zoom = Vector2(6, 6)
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_1vwnx")]
 position = Vector2(306, 125)
 next_level = ExtResource("6_2t01n")
-
-[node name="Spikes" type="Node2D" parent="." unique_id=118745348]
-
-[node name="Spike" parent="Spikes" unique_id=1194928998 instance=ExtResource("7_thf3r")]
-position = Vector2(184, 160)
-
-[node name="Spike3" parent="Spikes" unique_id=109600421 instance=ExtResource("7_thf3r")]
-position = Vector2(191, 160)
-
-[node name="Spike2" parent="Spikes" unique_id=2960625 instance=ExtResource("7_thf3r")]
-position = Vector2(198, 160)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

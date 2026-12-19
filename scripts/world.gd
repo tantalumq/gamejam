@@ -28,12 +28,17 @@ func _ready() -> void:
 	set_world(false)
 	save_enemy_positions()
 
+	if dark.get_parent() is CanvasLayer:
+		dark.get_parent().visible = true
 	dark.visible = true
-
+	(dark.material as ShaderMaterial).set_shader_parameter("radius",
+	radius_start)
+	
 	player1.global_position = player1_pos
 	if not player1.died.is_connected(_on_player_died):
 		player1.died.connect(_on_player_died)
-
+	
+	await get_tree().create_timer(0.1).timeout
 	animate_shader(radius_start, radius_end)
 
 
