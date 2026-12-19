@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cyv8r7mdp65f7"]
 
+[ext_resource type="Script" uid="uid://1j4ykjpeku6i" path="res://scripts/world.gd" id="1_lf2r1"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="1_tdlq3"]
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="2_hrf72"]
 [ext_resource type="Texture2D" uid="uid://brxl6lsdro5xp" path="res://assets/sprites/Stena.png" id="2_s5ki7"]
@@ -12,110 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://bsgqqwwrtw65w" path="res://scenes/camera_2d.tscn" id="8_78lqv"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_ckhg3"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="11_78lqv"]
-
-[sub_resource type="GDScript" id="GDScript_s7cis"]
-script/source = "extends Node2D
-
-@export var player1: Player
-@export var player1_pos: Vector2
-
-@export var dark: Sprite2D
-
-
-@export_group(\"Настройки анимации шейдера\")
-@export var radius_start: float = 0.0
-@export var radius_end: float = 1.5
-@export var radius_duration: float = 1.0
-
-
-@export_group(\"Враги\")
-@export var enemies: Array[CharacterBody2D] = []
-
-
-var is_transitioning: bool = false
-var enemy_spawn_positions: Dictionary = {}
-
-
-func _ready() -> void:
-	save_enemy_positions()
-
-	dark.visible = true
-
-	player1.global_position = player1_pos
-	if not player1.died.is_connected(_on_player_died):
-		player1.died.connect(_on_player_died)
-
-	animate_shader(radius_start, radius_end)
-
-
-func animate_shader(from: float, to: float) -> void:
-	if not dark or not dark.material is ShaderMaterial:
-		return
-
-	var dark_shader := dark.material as ShaderMaterial
-
-	dark_shader.set_shader_parameter(\"radius\", from)
-
-	var tween := create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
-	tween.set_ease(Tween.EASE_OUT)
-
-	tween.tween_method(
-		func(value: float) -> void:
-			dark_shader.set_shader_parameter(\"radius\", value),
-			from,
-			to,
-			radius_duration
-	)
-
-	await tween.finished
-
-
-func _on_player_died() -> void:
-	if is_transitioning:
-		return
-
-	is_transitioning = true
-
-	# Отправляем смерть всем врагам
-	kill_all_enemies()
-	
-	# Закрываем экран
-	await animate_shader(radius_end, radius_start)
-
-	# Возвращаем игрока
-	player1.global_position = player1_pos
-	player1.respawn()
-
-	# Возвращаем врагов
-	respawn_enemies()
-
-	# Открываем экран
-	await animate_shader(radius_start, radius_end)
-
-	is_transitioning = false
-
-
-func save_enemy_positions() -> void:
-	enemy_spawn_positions.clear()
-
-	for enemy in enemies:
-		if is_instance_valid(enemy):
-			enemy_spawn_positions[enemy] = enemy.global_position
-
-
-func respawn_enemies() -> void:
-	for enemy in enemies:
-		if is_instance_valid(enemy) and enemy_spawn_positions.has(enemy):
-			enemy.global_position = enemy_spawn_positions[enemy]
-			enemy.respawn()
-			enemy.velocity = Vector2.ZERO
-
-func kill_all_enemies() -> void:
-	for enemy in enemies:
-		if is_instance_valid(enemy) and enemy.has_method(\"die\"):
-			enemy.die()
-"
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s7cis"]
 texture = ExtResource("1_tdlq3")
@@ -459,9 +356,8 @@ _data = {
 size = Vector2(22, 22)
 
 [node name="Lvl1" type="Node2D" unique_id=1837349691 node_paths=PackedStringArray("player1", "dark", "enemies")]
-script = SubResource("GDScript_s7cis")
+script = ExtResource("1_lf2r1")
 player1 = NodePath("Player")
-player1_pos = Vector2(5, 5)
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("enemy_shoot")]
 
@@ -481,10 +377,7 @@ collision_enabled = false
 position = Vector2(31, 301)
 
 [node name="enemy_shoot" parent="." unique_id=1389728824 instance=ExtResource("4_6namc")]
-position = Vector2(511, 171)
-move_speed = 100.0
-jump_velocity = -300.0
-gravity = 900.0
+position = Vector2(497, 173)
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
 
@@ -531,4 +424,6 @@ position = Vector2(321.45313, 244.5)
 scale = Vector2(1.7395834, 1.7395834)
 texture = ExtResource("11_78lqv")
 
+[connection signal="restart" from="." to="switch" method="_on_lvl_1_restart"]
+[connection signal="died" from="enemy_shoot" to="." method="_on_player_died"]
 [connection signal="body_entered" from="switch" to="switch" method="_on_body_entered"]

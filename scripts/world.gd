@@ -239,3 +239,7 @@ func _on_mirror_flip_flip_mirror(body: Node2D) -> void:
 	#player.velocity.y = 0
 	
 	player.flip()
+
+
+func _on_enemy_died() -> void:
+	pass # Replace with function body.
