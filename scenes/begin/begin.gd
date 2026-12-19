@@ -31,3 +31,13 @@ func _on_begin_animation_finished(anim_name: StringName) -> void:
 
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_credits_button_pressed() -> void:
+	if has_node("CreditsPanel"):
+		$CreditsPanel.visible = true
+
+
+func _on_credits_close_pressed() -> void:
+	if has_node("CreditsPanel"):
+		$CreditsPanel.visible = false
