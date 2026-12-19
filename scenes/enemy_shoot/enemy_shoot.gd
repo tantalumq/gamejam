@@ -117,13 +117,13 @@ func cycle() -> void:
 	while is_inside_tree():
 		if strelok:
 			detect.set_deferred("disabled", false)
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(0.05).timeout
 
 			if not is_inside_tree():
 				return
 
 			detect.set_deferred("disabled", true)
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(0.05).timeout
 		else:
 			detect.set_deferred("disabled", true)
 			await get_tree().create_timer(0.1).timeout

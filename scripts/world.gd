@@ -110,6 +110,7 @@ func _on_player_died() -> void:
 
 	
 	restart.emit()
+	remove_shoot_nodes()
 
 	# Открываем экран
 	await animate_shader(radius_start, radius_end)
@@ -243,3 +244,13 @@ func _on_mirror_flip_flip_mirror(body: Node2D) -> void:
 
 func _on_enemy_died() -> void:
 	pass # Replace with function body.
+
+func remove_shoot_nodes() -> void:
+	_remove_shoot_nodes_recursive(self)
+
+func _remove_shoot_nodes_recursive(parent: Node) -> void:
+	for child in parent.get_children():
+		if child.is_in_group("Shoot"):
+			child.queue_free()
+		else:
+			_remove_shoot_nodes_recursive(child)
