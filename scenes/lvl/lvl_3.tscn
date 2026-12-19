@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://doxbxq3jqm3sk" path="res://scenes/lvl/switch2.gd" id="8_60dln"]
 [ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="9_v3kiu"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="10_v3kiu"]
+[ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="12_pfp0s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("4_60dln")
@@ -335,6 +336,12 @@ tile_map_data = PackedByteArray("AAAAAAAAAgACAAQAAAAAAAEAAgACAAQAAAAAAAIAAgACAAQ
 tile_map_data = PackedByteArray("AAAGAA0AAgAGAAMAAAAGAA4AAgAGAAQAAAAGAA8AAgAGAAQAAAAGABAAAgAGAAUAAAAHAA0AAgAHAAMAAAAHABAAAgAHAAUAAAAIAA0AAgAHAAMAAAAJAA0AAgAHAAMAAAAKAA0AAgAHAAMAAAALAA0AAgAHAAMAAAAMAA0AAgAHAAMAAAANAA0AAgAHAAMAAAAOAA0AAgAHAAMAAAAPAA0AAgAHAAMAAAAQAA0AAgAHAAMAAAARAA0AAgAHAAMAAAASAA0AAgAHAAMAAAATAA0AAgAHAAMAAAAUAA0AAgAHAAMAAAAVAA0AAgAHAAMAAAAWAA0AAgAHAAMAAAAXAA0AAgAHAAMAAAAYAA0AAgAHAAMAAAAZAA0AAgAHAAMAAAAaAA0AAgAHAAMAAAAbAA0AAgAHAAMAAAAcAA0AAgAHAAMAAAAdAA0AAgAHAAMAAAAdABAAAgAHAAUAAAAeAA0AAgAIAAMAAAAeAA4AAgAIAAQAAAAeAA8AAgAIAAQAAAAeABAAAgAIAAUAAAA=")
 tile_set = SubResource("TileSet_4wyf3")
 rendering_quadrant_size = 8
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1730233395]
+z_index = -2
+position = Vector2(321.45313, 244.5)
+scale = Vector2(1.7395834, 1.7395834)
+texture = ExtResource("12_pfp0s")
 
 [connection signal="restart" from="." to="switch" method="_on_level_x_restart"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
