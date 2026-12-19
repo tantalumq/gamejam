@@ -6,8 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="3_fom7v"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_cw8ei"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_hxgsg"]
-[ext_resource type="PackedScene" uid="uid://cyv8r7mdp65f7" path="res://scenes/lvl/lvl_5.tscn" id="6_hmoig"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="7_0pd6u"]
+[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_2.tscn" id="7_fom7v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hxgsg"]
 texture = ExtResource("2_0pd6u")
@@ -81,7 +81,7 @@ zoom = Vector2(6, 6)
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_hxgsg")]
 position = Vector2(306, 125)
-next_level = ExtResource("6_hmoig")
+next_level = ExtResource("7_fom7v")
 
 [node name="Label" type="Label" parent="." unique_id=155463097]
 texture_filter = 1
