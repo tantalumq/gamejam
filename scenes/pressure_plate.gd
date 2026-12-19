@@ -27,6 +27,10 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 
+	var level := owner if owner and owner.has_signal("restart") else get_tree().current_scene
+	if level and level.has_signal("restart") and not level.restart.is_connected(reset):
+		level.restart.connect(reset)
+
 
 func _can_press(body: Node2D) -> bool:
 	if body.is_in_group("Player"):
