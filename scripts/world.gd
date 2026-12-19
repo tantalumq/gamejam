@@ -84,7 +84,11 @@ func _on_player_died() -> void:
 
 	# Убиваем всех врагов
 	kill_all_enemies()
-	
+
+	# Микро-хитстоп при смерти
+	Engine.time_scale = 0.05
+	await get_tree().create_timer(0.06, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 	# Закрываем экран
 	await animate_shader(radius_end, radius_start)

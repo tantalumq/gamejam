@@ -36,6 +36,8 @@ var jump_buffer_timer: float = 0.0
 var is_dead: bool = false
 var controls_locked: bool = false
 var active_sprite: AnimatedSprite2D
+var _was_on_floor: bool = false
+var _squash_tween: Tween
 
 func _ready() -> void:
 	# Скрываем оба спрайта
@@ -78,6 +80,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
+		_squash(Vector2(0.78, 1.25))
 
 	# Движение влево и вправо
 	var direction := Input.get_axis(left_action, right_action)
@@ -95,6 +98,11 @@ func _physics_process(delta: float) -> void:
 	
 	# Применение движения
 	move_and_slide()
+
+	var on_floor_now := is_on_floor()
+	if on_floor_now and not _was_on_floor:
+		_squash(Vector2(1.25, 0.78))
+	_was_on_floor = on_floor_now
 
 
 func _on_detector_body_entered(body: Node2D) -> void:
@@ -184,3 +192,15 @@ func flip() -> void:
 	up_direction *= -1
 
 	velocity.y = 0
+
+
+func _squash(target_scale: Vector2, duration: float = 0.14) -> void:
+	if not active_sprite:
+		return
+	if _squash_tween and _squash_tween.is_valid():
+		_squash_tween.kill()
+	active_sprite.scale = target_scale
+	_squash_tween = create_tween()
+	_squash_tween.set_trans(Tween.TRANS_BACK)
+	_squash_tween.set_ease(Tween.EASE_OUT)
+	_squash_tween.tween_property(active_sprite, "scale", Vector2.ONE, duration)
