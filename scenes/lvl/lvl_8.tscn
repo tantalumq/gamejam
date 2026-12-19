@@ -95,7 +95,7 @@ offset_bottom = 261.0
 theme_override_fonts/font = ExtResource("12_7agbs")
 theme_override_font_sizes/font_size = 20
 text = "Портал убирает
-плиты своего цвета"
+шипы своего цвета"
 horizontal_alignment = 1
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
