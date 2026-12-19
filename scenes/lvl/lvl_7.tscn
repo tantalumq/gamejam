@@ -89,4 +89,3 @@ text = "Двигаемся - (←, →, ↑,)"
 horizontal_alignment = 1
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
-[connection signal="flip_mirror" from="MirrorFlip" to="." method="_on_mirror_flip_flip_mirror"]
