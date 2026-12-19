@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dnrh5logc7ctw"]
+
+[ext_resource type="Script" uid="uid://d2q7clqlwa3i6" path="res://scenes/pressure_plate.gd" id="1_ct5vs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vubt"]
+size = Vector2(10, 12)
+
+[node name="PressurePlate" type="Area2D" unique_id=859700405 node_paths=PackedStringArray("visual")]
+script = ExtResource("1_ct5vs")
+visual = NodePath("Polygon2D")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=895750805]
+position = Vector2(-5, 2)
+scale = Vector2(0.7142857, 0.5)
+color = Color(0.8868114, 0.8829709, 7.70092e-07, 1)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 4, 7, 4, 0, 4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1170154939]
+position = Vector2(0, 2.5)
+scale = Vector2(1, 0.25)
+shape = SubResource("RectangleShape2D_8vubt")

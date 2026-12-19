@@ -43,10 +43,6 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[sub_resource type="LabelSettings" id="LabelSettings_6namc"]
-font = ExtResource("7_0pd6u")
-font_size = 13
-
 [node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = ExtResource("1_rgg5t")
 player1 = NodePath("Player")
@@ -61,6 +57,7 @@ rendering_quadrant_size = 8
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("3_fom7v")]
 position = Vector2(31, 126)
+gravity = 750.0
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("3_fom7v")]
 modulate = Color(1, 0, 0, 1)
@@ -87,13 +84,14 @@ position = Vector2(306, 125)
 next_level = ExtResource("6_hmoig")
 
 [node name="Label" type="Label" parent="." unique_id=155463097]
-offset_left = 51.0
-offset_top = 22.0
-offset_right = 274.0
-offset_bottom = 60.0
+texture_filter = 1
+offset_top = 25.0
+offset_right = 320.0
+offset_bottom = 133.0
+theme_override_fonts/font = ExtResource("7_0pd6u")
+theme_override_font_sizes/font_size = 19
 text = "Двигаемся - (←, →, ↑, ↓)
 или пробел..."
-label_settings = SubResource("LabelSettings_6namc")
 horizontal_alignment = 1
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

@@ -164,6 +164,9 @@ func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
 	set_world(true)
 
 func set_world(red_active: bool) -> void:
+	if not tilemap_blue or not tilemap_red:
+		return
+
 	if red_active:
 		# Красный мир активен
 		tilemap_red.modulate.a8 = 255
