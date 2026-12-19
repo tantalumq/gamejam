@@ -19,6 +19,7 @@ var player1_pos: Vector2
 @export var tilemap_blue: TileMapLayer
 @export var tilemap_red: TileMapLayer
 @export var start_red_world: bool = false
+@export var level_music: AudioStream
 
 
 var is_transitioning: bool = false
@@ -73,20 +74,24 @@ func _input(event: InputEvent) -> void:
 
 
 func _ensure_level_music() -> void:
+	var target_stream: AudioStream = level_music if level_music else load("res://scenes/bb.mp3")
+	if target_stream and "loop" in target_stream:
+		target_stream.loop = true
+
 	var root := get_tree().root
 	var music := root.get_node_or_null("LevelMusicPlayer") as AudioStreamPlayer
 	if music:
-		if not music.playing:
+		if music.stream != target_stream:
+			music.stream = target_stream
+			music.play()
+		elif not music.playing:
 			music.play()
 		return
 
 	music = AudioStreamPlayer.new()
 	music.name = "LevelMusicPlayer"
 	music.process_mode = Node.PROCESS_MODE_ALWAYS
-	var stream := load("res://scenes/bb.mp3")
-	if stream is AudioStreamMP3:
-		stream.loop = true
-	music.stream = stream
+	music.stream = target_stream
 	if AudioServer.get_bus_index("Music") != -1:
 		music.bus = &"Music"
 	root.add_child.call_deferred(music)
