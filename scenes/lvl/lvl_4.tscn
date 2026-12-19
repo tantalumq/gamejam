@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://1j4ykjpeku6i" path="res://scripts/world.gd" id="1_524l0"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="2_thf3r"]
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="3_1verm"]
-[ext_resource type="PackedScene" uid="uid://dnrh5logc7ctw" path="res://scenes/pressure_plate.tscn" id="4_1verm"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_g101b"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_1vwnx"]
 [ext_resource type="PackedScene" uid="uid://cyv8r7mdp65f7" path="res://scenes/lvl/lvl_5.tscn" id="6_2t01n"]
@@ -23,7 +22,6 @@ texture_region_size = Vector2i(8, 8)
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_hxgsg"]
 scenes/1/scene = ExtResource("7_thf3r")
-scenes/2/scene = ExtResource("4_1verm")
 
 [sub_resource type="TileSet" id="TileSet_4wyf3"]
 tile_size = Vector2i(8, 8)
