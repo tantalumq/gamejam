@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_nhnjt"]
 [ext_resource type="PackedScene" uid="uid://dnrh5logc7ctw" path="res://scenes/pressure_plate.tscn" id="9_w6r4y"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="10_j8ivo"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="12_n1vqs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("5_6tgja")
@@ -90,5 +91,17 @@ texture = ExtResource("10_j8ivo")
 [node name="RedSpikes" parent="." unique_id=609790321 instance=ExtResource("9_nhnjt")]
 modulate = Color(0.7411765, 0, 0, 1)
 tile_map_data = PackedByteArray("AAABAAEABAAAAAAAATACAAEABAAAAAAAATADAAEABAAAAAAAATAEAAEABAAAAAAAATAFAAEABAAAAAAAATAGAAEABAAAAAAAATAHAAEABAAAAAAAATAIAAEABAAAAAAAATAJAAEABAAAAAAAATAKAAEABAAAAAAAATALAAEABAAAAAAAATAcAAEABAAAAAAAATAdAAEABAAAAAAAATAeAAEABAAAAAAAATAfAAEABAAAAAAAATAgAAEABAAAAAAAATAhAAEABAAAAAAAATAiAAEABAAAAAAAATAjAAEABAAAAAAAATAkAAEABAAAAAAAATA=")
+
+[node name="Label2" type="Label" parent="." unique_id=1325641387]
+texture_filter = 1
+offset_left = 21.0
+offset_top = 33.0
+offset_right = 235.0
+offset_bottom = 261.0
+theme_override_fonts/font = ExtResource("12_n1vqs")
+theme_override_font_sizes/font_size = 20
+text = "Фиолетовое зеркало 
+переворачивает мир"
+horizontal_alignment = 1
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

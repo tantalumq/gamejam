@@ -43,6 +43,12 @@ var _squash_tween: Tween
 @onready var death_particles: CPUParticles2D = get_node_or_null("DeathParticles")
 
 func _ready() -> void:
+	# Отключаем встроенный плеер, чтобы музыка не дублировалась у игрока и врага
+	var bb := get_node_or_null("Bb") as AudioStreamPlayer
+	if bb:
+		bb.stop()
+		bb.autoplay = false
+
 	# Скрываем оба спрайта
 	player_sprites.hide()
 	enemy_sprites.hide()

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://tsf0qjxcdak7"]
 
-[ext_resource type="FontFile" uid="uid://cgpafm40ppucl" path="res://fonts/ft_RUBIKDIRT-REGULAR.TTF" id="1_f1d2v"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="1_f1d2v"]
 [ext_resource type="Script" uid="uid://d1b1ofmptedxq" path="res://scenes/pause.gd" id="1_r8yp4"]
 [ext_resource type="PackedScene" uid="uid://ogp86fpurl1n" path="res://scenes/settings.tscn" id="2_m0klm"]
 
