@@ -24,11 +24,13 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies", "tilemap_blue", "tilemap_red")]
 script = ExtResource("1_u7i5m")
 player1 = NodePath("Player")
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("Enemy1")]
+tilemap_blue = NodePath("TileMap3")
+tilemap_red = NodePath("TileMap3")
 
 [node name="Image" type="Sprite2D" parent="." unique_id=1067331788]
 z_index = -2

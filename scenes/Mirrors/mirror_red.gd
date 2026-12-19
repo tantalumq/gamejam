@@ -1,10 +1,10 @@
 extends Node2D
 
 signal red_mirror_player(body: Node2D)
-
+var effect = preload("res://scenes/subviewport/sub_viewport.tscn")
 @export var flip: bool = false
 @export var flip_v: bool = false
-
+var mirror = false
 var player: Player
 
 func _ready() -> void:
@@ -33,5 +33,9 @@ func _process(_delta: float) -> void:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("Player") and not mirror:
 		red_mirror_player.emit(body)
+		mirror = true
+		var ef = effect.instantiate()
+		get_parent().add_child(ef)
+		ef.set_meta("type", 1)

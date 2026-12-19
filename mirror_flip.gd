@@ -4,7 +4,8 @@ signal flip_mirror(body: Node2D)
 
 @export var flip_h: bool = false
 @export var flip_v: bool = false
-
+var mirror = false
+var effect = preload("res://scenes/subviewport/sub_viewport.tscn")
 var player: Player
 
 func _ready() -> void:
@@ -34,4 +35,8 @@ func _process(_delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player:
+		mirror = true
+		var ef = effect.instantiate()
+		get_parent().add_child(ef)
+		ef.set_meta("type", 0)
 		body.flip()

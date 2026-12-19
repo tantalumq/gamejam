@@ -114,7 +114,6 @@ func _on_detector_body_entered(body: Node2D) -> void:
 func die() -> void:
 	if is_dead:
 		return
-
 	is_dead = true
 	visible = false
 	detector.set_deferred("monitoring", false)
