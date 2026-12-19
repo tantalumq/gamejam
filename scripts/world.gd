@@ -23,6 +23,8 @@ var player1_pos: Vector2
 var is_transitioning: bool = false
 var enemy_spawn_positions: Dictionary = {}
 
+signal restart
+
 
 func _ready() -> void:
 	player1_pos = player1.global_position
@@ -87,6 +89,8 @@ func _on_player_died() -> void:
 
 	# Возвращаем врагов
 	respawn_enemies()
+	
+	restart.emit()
 
 	# Открываем экран
 	await animate_shader(radius_start, radius_end)
