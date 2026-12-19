@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://5gvw0j4qodoc"]
+
+[ext_resource type="Script" uid="uid://phnxhjbk5k34" path="res://2d/scenes/other/dialog/sc_control.gd" id="1_271v1"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://textures/fonts/ft_Undertale-Battle-Font.ttf" id="2_oe482"]
+[ext_resource type="AudioStream" uid="uid://1msqkm5hrv6d" path="res://sounds/snd_blockchein.mp3" id="3_drn36"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8b7r"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 12
+border_width_top = 12
+border_width_right = 12
+border_width_bottom = 12
+border_color = Color(0, 1, 0.9178815, 1)
+border_blend = true
+shadow_color = Color(0, 0, 0, 0.7490196)
+
+[node name="Control" type="Control" unique_id=1516658419]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_271v1")
+
+[node name="Panel" type="Panel" parent="." unique_id=1941301736]
+visibility_layer = 4
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.013
+offset_top = 781.0
+offset_bottom = -14.040039
+theme_override_styles/panel = SubResource("StyleBoxFlat_p8b7r")
+
+[node name="Label" type="Label" parent="." unique_id=939229322]
+custom_minimum_size = Vector2(10.99, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -2.6160002
+anchor_right = 1.003
+anchor_bottom = 0.99500006
+offset_left = 55.0
+offset_top = 3625.3462
+offset_right = -18.76001
+offset_bottom = -22.600098
+theme_override_fonts/font = ExtResource("2_oe482")
+theme_override_font_sizes/font_size = 60
+text = "* text"
+text_overrun_behavior = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1538463583]
+stream = ExtResource("3_drn36")
+volume_db = -6.769
