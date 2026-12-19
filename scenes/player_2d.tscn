@@ -163,6 +163,7 @@ size = Vector2(7.5, 14.2)
 size = Vector2(8, 15)
 
 [node name="Player2D" type="CharacterBody2D" unique_id=570607867 node_paths=PackedStringArray("player_sprites", "enemy_sprites", "collision", "area_collision", "enemy_detector", "detector")]
+scale = Vector2(2, 2)
 collision_layer = 9
 collision_mask = 9
 script = ExtResource("1_kjwfp")

@@ -4,9 +4,9 @@ class_name Player
 signal died
 
 #@export_group("Настройки движения")
-var move_speed: float = 150.0
-var jump_velocity: float = -250.0
-@export var gravity: float = 980.0
+var move_speed: float = 300.0
+var jump_velocity: float = -450.0
+var gravity: float = 980.0
 
 @export_group("Управление")
 @export var jump_action: StringName = &"jump_2d"

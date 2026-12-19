@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var player1: Player
-@export var player1_pos: Vector2
+var player1_pos: Vector2
 
 @export var dark: Sprite2D
 
@@ -25,6 +25,7 @@ var enemy_spawn_positions: Dictionary = {}
 
 
 func _ready() -> void:
+	player1_pos = player1.global_position
 	set_world(false)
 	save_enemy_positions()
 
