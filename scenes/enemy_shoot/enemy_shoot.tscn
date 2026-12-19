@@ -9,7 +9,10 @@ size = Vector2(12, 17)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sen4i"]
 size = Vector2(135, 168)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1389728824]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nqdn3"]
+size = Vector2(16, 20)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1389728824 groups=["Enemy"]]
 script = ExtResource("1_sen4i")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=68030863]
@@ -37,4 +40,10 @@ position = Vector2(-11, 0)
 [node name="3" type="Marker2D" parent="." unique_id=198704916]
 position = Vector2(-11, 10)
 
+[node name="Area2D" type="Area2D" parent="." unique_id=2110259046]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=526140423]
+shape = SubResource("RectangleShape2D_nqdn3")
+
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
