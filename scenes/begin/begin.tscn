@@ -11,7 +11,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8mpcr"]
 shader = ExtResource("1_7jlu2")
-shader_parameter/line_color = Color(0.039, 0.071, 0.961, 1)
+shader_parameter/line_color = Color(0.79607844, 0.17851107, 0.4625641, 1)
 shader_parameter/vanishing_point = Vector2(0.5, 0.15)
 shader_parameter/depth_gradient = 5.0
 shader_parameter/v_line_density = 50.0
@@ -316,7 +316,7 @@ _data = {
 [node name="ColorRect" type="ColorRect" parent="." unique_id=559905050]
 offset_right = 1933.0
 offset_bottom = 1082.0
-color = Color(0.38480824, 0.053020313, 0.40784314, 1)
+color = Color(0.4, 0.19224039, 0.35228068, 1)
 
 [node name="Image" type="Sprite2D" parent="." unique_id=987550599]
 material = SubResource("ShaderMaterial_8mpcr")
