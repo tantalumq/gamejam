@@ -60,12 +60,16 @@ left_action = &"move_right_2d"
 right_action = &"move_left_2d"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692397875]
+follow_viewport_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1528736240]
-visible = false
 material = SubResource("ShaderMaterial_71j4m")
 position = Vector2(166, 90.5)
 scale = Vector2(21, 11.5625)
 texture = ExtResource("1_nnsk1")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1114220138]
+position = Vector2(160, 90)
+zoom = Vector2(6, 6)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]
