@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="9_v3kiu"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="10_v3kiu"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="12_pfp0s"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="14_ih1gl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("4_60dln")
@@ -346,6 +347,18 @@ z_index = -2
 position = Vector2(321.45313, 244.5)
 scale = Vector2(1.7395834, 1.7395834)
 texture = ExtResource("12_pfp0s")
+
+[node name="Label2" type="Label" parent="." unique_id=1644752629]
+texture_filter = 1
+offset_left = 13.0
+offset_top = 33.0
+offset_right = 261.0
+offset_bottom = 261.0
+theme_override_fonts/font = ExtResource("14_ih1gl")
+theme_override_font_sizes/font_size = 20
+text = "Коснись переключателя,
+чтобы убрать преграду"
+horizontal_alignment = 1
 
 [connection signal="restart" from="." to="switch" method="_on_level_x_restart"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]

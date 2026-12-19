@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://ulyu5ldwowl3" path="res://scenes/Mirrors/mirror_red.tscn" id="10_i4n45"]
 [ext_resource type="PackedScene" uid="uid://dr1jt3pplvuld" path="res://scenes/Mirrors/mirror_blue.tscn" id="11_0emuy"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="11_qa42s"]
+[ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="12_7agbs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("3_hue1a")
@@ -84,5 +85,17 @@ scale = Vector2(2, 2)
 [node name="MirrorBlue" parent="." unique_id=1461594634 instance=ExtResource("11_0emuy")]
 position = Vector2(327, 248)
 scale = Vector2(2, 2)
+
+[node name="Label2" type="Label" parent="." unique_id=1544217801]
+texture_filter = 1
+offset_left = 93.0
+offset_top = 33.0
+offset_right = 307.0
+offset_bottom = 261.0
+theme_override_fonts/font = ExtResource("12_7agbs")
+theme_override_font_sizes/font_size = 20
+text = "Портал убирает
+плиты своего цвета"
+horizontal_alignment = 1
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

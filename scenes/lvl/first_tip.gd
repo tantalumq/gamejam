@@ -8,6 +8,7 @@ func update_text() -> void:
 	text = "Управление\nВправо: " + get_action_key(&"move_right_2d")
 	text += "\nВлево: " + get_action_key(&"move_left_2d")
 	text += "\nПрыжок: " + get_action_key(&"jump_2d")
+	text += "\nРестарт: " + get_action_key(&"restart")
 
 
 func get_action_key(action: StringName) -> String:
