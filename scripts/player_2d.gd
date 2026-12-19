@@ -22,8 +22,13 @@ var jump_buffer_time: float = 0.1
 @export var player_sprites: AnimatedSprite2D
 @export var enemy_sprites: AnimatedSprite2D
 @export var collision: CollisionShape2D
+@export var area_collision: CollisionShape2D
 @export var enemy_detector: Area2D
 @export var detector: Area2D
+
+
+var is_upside_down: bool = false
+var collision_start_position: Vector2
 
 
 var coyote_timer: float = 0.0
@@ -36,6 +41,7 @@ func _ready() -> void:
 	# Скрываем оба спрайта
 	player_sprites.hide()
 	enemy_sprites.hide()
+	collision_start_position = collision.position
 
 	# Выбираем спрайт по группе
 	if is_in_group("Player"):
@@ -155,3 +161,20 @@ func update_animation(direction: float) -> void:
 	# Не перезапускаем анимацию каждый кадр
 	if active_sprite.animation != animation_name:
 		active_sprite.play(animation_name)
+
+func flip() -> void:
+	is_upside_down = !is_upside_down
+
+	if active_sprite:
+		active_sprite.flip_v = is_upside_down
+
+	if collision:
+		collision.position.y = collision_start_position.y * (-1.0 if is_upside_down else 1.0)
+	if area_collision:
+		area_collision.position.y = collision_start_position.y * (-1.0 if is_upside_down else 1.0)
+
+	gravity *= -1
+	jump_velocity *= -1
+	up_direction *= -1
+
+	velocity.y = 0
