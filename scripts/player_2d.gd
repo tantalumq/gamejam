@@ -124,6 +124,8 @@ func die() -> void:
 
 
 func respawn() -> void:
+	if is_upside_down:
+		flip()
 	velocity = Vector2.ZERO
 	is_dead = false
 	visible = true
