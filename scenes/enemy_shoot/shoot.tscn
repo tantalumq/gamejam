@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dx6r65t1flive"]
+
+[ext_resource type="Script" uid="uid://ccol330koty0b" path="res://scenes/enemy_shoot/shoot.gd" id="1_1lc6o"]
+[ext_resource type="Texture2D" uid="uid://qvaee0wj46c1" path="res://assets/textures/tiles/img_box.png" id="1_vnwfc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1lc6o"]
+size = Vector2(24.5, 12)
+
+[node name="box" type="Area2D" unique_id=1813141873]
+script = ExtResource("1_1lc6o")
+
+[node name="ImgBox" type="Sprite2D" parent="." unique_id=1787811397]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_vnwfc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=631574326]
+shape = SubResource("RectangleShape2D_1lc6o")
