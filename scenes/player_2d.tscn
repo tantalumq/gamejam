@@ -162,18 +162,21 @@ size = Vector2(7.5, 14.2)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kjwfp"]
 size = Vector2(8, 15)
 
-[node name="Player2D" type="CharacterBody2D" unique_id=570607867 node_paths=PackedStringArray("player_sprites", "enemy_sprites", "collision", "enemy_detector", "detector")]
+[node name="Player2D" type="CharacterBody2D" unique_id=570607867 node_paths=PackedStringArray("player_sprites", "enemy_sprites", "collision", "area_collision", "enemy_detector", "detector")]
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_kjwfp")
 player_sprites = NodePath("PlayerSprite2D")
 enemy_sprites = NodePath("EnemySprite")
 collision = NodePath("CollisionShape2D")
+area_collision = NodePath("Detector/CollisionShape2D")
 enemy_detector = NodePath("Detector")
 detector = NodePath("Detector")
 
 [node name="PlayerSprite2D" type="AnimatedSprite2D" parent="." unique_id=1558454598]
 sprite_frames = SubResource("SpriteFrames_0eb65")
 animation = &"Run"
-frame_progress = 0.664669
+frame_progress = 0.8926651
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=209307518]
 sprite_frames = SubResource("SpriteFrames_bsl2x")

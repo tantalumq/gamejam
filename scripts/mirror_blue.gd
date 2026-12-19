@@ -3,6 +3,7 @@ extends Node2D
 signal blue_mirror_player(body: Node2D)
 
 @export var flip: bool = false
+@export var flip_v: bool = false
 
 var player: Player
 
@@ -10,6 +11,9 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player") as Player
 	if flip:
 		$Sprite2D.flip_h = true
+	if flip_v:
+		rotation_degrees = 180
+		$Sprite2D.flip_h = !$Sprite2D.flip_h
 
 
 func _process(_delta: float) -> void:
