@@ -1,14 +1,14 @@
 extends Node2D
 
 signal red_mirror_player(body: Node2D)
-
 enum AllowedUsers { ALL, PLAYER, ENEMY }
 
+var effect = preload("res://scenes/subviewport/sub_viewport.tscn")
 @export var flip: bool = false
 @export var flip_v: bool = false
 @export var delete_after_use: bool = false
 @export var allowed_users: AllowedUsers = AllowedUsers.PLAYER
-
+var mirror = false
 var player: Player
 
 func _ready() -> void:
@@ -52,8 +52,12 @@ func _can_use(body: Node2D) -> bool:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if _can_use(body):
+	if _can_use(body) and not mirror:
 		red_mirror_player.emit(body)
+		mirror = true
+		var ef = effect.instantiate()
+		get_parent().add_child(ef)
+		ef.set_meta("type", 1)
 		if delete_after_use:
 			_set_active(false)
 
@@ -66,4 +70,5 @@ func _set_active(active: bool) -> void:
 
 
 func _reset() -> void:
+	mirror = false
 	_set_active(true)

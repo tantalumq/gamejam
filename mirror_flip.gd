@@ -9,6 +9,8 @@ enum AllowedUsers { ALL, PLAYER, ENEMY }
 @export var delete_after_use: bool = false
 @export var allowed_users: AllowedUsers = AllowedUsers.ALL
 
+var mirror = false
+var effect = preload("res://scenes/subviewport/sub_viewport.tscn")
 var player: Player
 
 func _ready() -> void:
@@ -53,6 +55,10 @@ func _can_use(body: Node2D) -> bool:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Player and _can_use(body):
+		mirror = true
+		var ef = effect.instantiate()
+		get_parent().add_child(ef)
+		ef.set_meta("type", 0)
 		body.flip()
 		if delete_after_use:
 			_set_active(false)
@@ -66,4 +72,5 @@ func _set_active(active: bool) -> void:
 
 
 func _reset() -> void:
+	mirror = false
 	_set_active(true)
