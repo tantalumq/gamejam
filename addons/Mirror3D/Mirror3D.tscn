@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://delu2qjrw6teu"]
+
+[ext_resource type="Script" uid="uid://ctd4r0bvuy052" path="res://addons/Mirror3D/Mirror3D.gd" id="1_mtvun"]
+
+[node name="Mirror3D" type="Node3D" unique_id=916837440]
+script = ExtResource("1_mtvun")

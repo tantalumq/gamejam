@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dtimnnfoqruw7"]
+
+[ext_resource type="PackedScene" uid="uid://cltj0xko7k43o" path="res://3D/entity/player/sc_player.tscn" id="1_d44u0"]
+[ext_resource type="Texture2D" uid="uid://ctu2kgno0d4rk" path="res://assets/textures/tiles/img_floor.png" id="1_uv40k"]
+[ext_resource type="PackedScene" uid="uid://delu2qjrw6teu" path="res://addons/Mirror3D/Mirror3D.tscn" id="3_40ejr"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d44u0"]
+sky_top_color = Color(0.4894531, 0.5793526, 0.69921875, 1)
+sky_horizon_color = Color(0.9798758, 1.00531, 1.0321375, 1)
+ground_bottom_color = Color(0.3475378, 0.359375, 0.34681895, 1)
+ground_horizon_color = Color(0.9798758, 1.00531, 1.0321375, 1)
+
+[sub_resource type="Sky" id="Sky_uv40k"]
+sky_material = SubResource("ProceduralSkyMaterial_d44u0")
+
+[sub_resource type="Environment" id="Environment_40ejr"]
+background_mode = 2
+background_energy_multiplier = 0.6
+sky = SubResource("Sky_uv40k")
+sky_custom_fov = 30.0
+ambient_light_energy = 5.6
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uv40k"]
+albedo_texture = ExtResource("1_uv40k")
+uv1_scale = Vector3(-0.06, -0.06, -0.06)
+uv1_triplanar = true
+
+[node name="Node3D" type="Node3D" unique_id=1390101729]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1357110671]
+transform = Transform3D(-0.98717713, -0.025577307, 0.15756658, 0.15887022, -0.06128812, 0.98539543, -0.015546739, 0.99779236, 0.06456566, 0, 23.135784, 0)
+light_color = Color(0.6953125, 0.6953125, 0.6953125, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=601114527]
+environment = SubResource("Environment_40ejr")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1910634048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23825073, 4.8657885, 6.7681885)
+material_override = SubResource("StandardMaterial3D_uv40k")
+use_collision = true
+size = Vector3(56.724915, 1, 55.51245)
+
+[node name="player" parent="." unique_id=1045770669 instance=ExtResource("1_d44u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.255514, 7.327999, 1.2620983)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=90680497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.743683, 8.544855, -10.081684)
+size = Vector3(29.323914, 10.425781, 3.775879)
+
+[node name="Mirror3D" parent="." unique_id=916837440 instance=ExtResource("3_40ejr")]
+transform = Transform3D(-0.99993753, 0, -0.011178888, 0, 1, 0, 0.011178888, 0, -0.99993753, -2.903922, 6.318808, -6.9591227)
