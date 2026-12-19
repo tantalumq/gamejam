@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="1_47enk"]
 [ext_resource type="Texture2D" uid="uid://brxl6lsdro5xp" path="res://assets/sprites/Stena.png" id="2_jx7lj"]
+[ext_resource type="PackedScene" uid="uid://ftuybvilq1da" path="res://scenes/spike.tscn" id="3_jx7lj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vuq28"]
 texture = ExtResource("1_47enk")
@@ -145,6 +146,9 @@ texture = ExtResource("2_jx7lj")
 4:8/0 = 0
 5:8/0 = 0
 
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_dohrl"]
+scenes/1/scene = ExtResource("3_jx7lj")
+
 [sub_resource type="TileSet" id="TileSet_4wyf3"]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
@@ -152,6 +156,7 @@ terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_vuq28")
 sources/2 = SubResource("TileSetAtlasSource_v7mow")
+sources/4 = SubResource("TileSetScenesCollectionSource_dohrl")
 
 [node name="TileMap" type="TileMapLayer" unique_id=2072786091]
 tile_set = SubResource("TileSet_4wyf3")
