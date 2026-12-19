@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="6_xebx4"]
 [ext_resource type="PackedScene" uid="uid://bsgqqwwrtw65w" path="res://scenes/camera_2d.tscn" id="7_4e31c"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="8_pvqjp"]
+[ext_resource type="PackedScene" uid="uid://bobtpuxtpa2ip" path="res://scenes/lvl/lvl_8.tscn" id="9_5riho"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_spmg4"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="10_4e31c"]
 [ext_resource type="PackedScene" uid="uid://do5cbh7gr4lko" path="res://scenes/Mirrors/mirror_flip.tscn" id="10_5riho"]
@@ -67,6 +68,7 @@ position = Vector2(320, 180)
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("6_xebx4")]
 position = Vector2(612, 82)
 scale = Vector2(2, 2)
+next_level = ExtResource("9_5riho")
 
 [node name="Image" type="Sprite2D" parent="." unique_id=1193688187]
 z_index = -2

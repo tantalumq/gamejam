@@ -5,5 +5,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player and not body.controls_locked:
 		body.die()

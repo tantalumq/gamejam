@@ -135,7 +135,7 @@ func die() -> void:
 		active_sprite.hide()
 	if death_particles:
 		death_particles.restart()
-	if collision:
+	if collision and is_in_group("Enemy"):
 		collision.set_deferred("disabled", true)
 	detector.set_deferred("monitoring", false)
 	detector.set_deferred("monitorable", false)
@@ -149,6 +149,7 @@ func respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
 	visible = true
+	reset_physics_interpolation()
 	if active_sprite:
 		active_sprite.show()
 		active_sprite.scale = Vector2.ONE
