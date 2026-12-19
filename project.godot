@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="gamejam"
+run/main_scene="uid://el2hukx6nsvp"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -18,12 +19,18 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=320
 window/size/viewport_height=180
+window/size/mode=2
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="ignore"
 
 [dotnet]
 
 project/assembly_name="gamejam"
+
+[global_group]
+
+Player=""
+Enemy=""
 
 [gui]
 
@@ -56,9 +63,12 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [physics]
 
+common/physics_ticks_per_second=144
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
