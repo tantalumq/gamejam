@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://el2hukx6nsvp"]
+[gd_scene format=4 uid="uid://el2hukx6nsvp"]
 
 [ext_resource type="Script" uid="uid://1j4ykjpeku6i" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="1_nnsk1"]
@@ -35,33 +35,34 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="LevelX" type="Node2D" node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = ExtResource("1_4wyf3")
 player1 = NodePath("Player")
 player1_pos = Vector2(31, 145)
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("Enemy1")]
 
-[node name="TileMap" type="TileMapLayer" parent="."]
+[node name="TileMap" type="TileMapLayer" parent="." unique_id=1001121623]
 tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_4wyf3")
 rendering_quadrant_size = 8
 
-[node name="Player" parent="." groups=["Player"] instance=ExtResource("2_rwgxs")]
+[node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("2_rwgxs")]
 position = Vector2(31, 145)
 move_speed = 100.0
 coyote_time = 0.1
 jump_buffer_time = 0.1
 
-[node name="Enemy1" parent="." groups=["Enemy"] instance=ExtResource("2_rwgxs")]
+[node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("2_rwgxs")]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(221, 137)
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692397875]
 
-[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer"]
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1528736240]
+visible = false
 material = SubResource("ShaderMaterial_71j4m")
 position = Vector2(166, 90.5)
 scale = Vector2(21, 11.5625)
