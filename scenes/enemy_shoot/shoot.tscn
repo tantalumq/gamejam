@@ -66,8 +66,9 @@ _data = {
 &"shizo": SubResource("Animation_13fv8")
 }
 
-[node name="box" type="Area2D" unique_id=1813141873]
+[node name="box" type="Area2D" unique_id=1813141873 groups=["Shoot"]]
 script = ExtResource("1_1lc6o")
+speed = 400.0
 
 [node name="ImgBox" type="Sprite2D" parent="." unique_id=1787811397]
 scale = Vector2(0.165, 0.165)
