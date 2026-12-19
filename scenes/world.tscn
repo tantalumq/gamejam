@@ -40,6 +40,8 @@ script = ExtResource("1_4wyf3")
 player1 = NodePath("Player")
 player1_pos = Vector2(31, 145)
 dark = NodePath("CanvasLayer/Sprite2D")
+radius_end = 1.55
+radius_duration = 0.7
 enemies = [NodePath("Enemy1")]
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=1001121623]
@@ -61,16 +63,19 @@ jump_buffer_time = 0.1
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("2_rwgxs")]
 modulate = Color(1, 0, 0, 1)
 position = Vector2(221, 137)
+move_speed = 100.0
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
+coyote_time = 0.1
+jump_buffer_time = 0.1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692397875]
 follow_viewport_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1528736240]
 material = SubResource("ShaderMaterial_71j4m")
-position = Vector2(166, 90.5)
-scale = Vector2(21, 11.5625)
+position = Vector2(160.5, 90)
+scale = Vector2(20.0625, 11.25)
 texture = ExtResource("1_nnsk1")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1114220138]

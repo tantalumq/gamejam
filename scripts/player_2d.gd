@@ -27,10 +27,11 @@ signal died
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 var is_dead: bool = false
+var controls_locked: bool = false
 
 
 func _physics_process(delta: float) -> void:
-	if is_dead:
+	if is_dead or controls_locked:
 		return
 	# Время койота
 	if is_on_floor():
@@ -91,8 +92,17 @@ func die() -> void:
 
 	is_dead = true
 	died.emit()
-	#queue_free()
+
 
 func respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
+
+
+func lock_controls() -> void:
+	controls_locked = true
+	velocity = Vector2.ZERO
+
+
+func unlock_controls() -> void:
+	controls_locked = false
