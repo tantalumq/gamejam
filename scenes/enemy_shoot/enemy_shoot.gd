@@ -130,28 +130,24 @@ func cycle() -> void:
 
 # Стрельба по игроку
 func _on_detector_body_entered(body: Node2D) -> void:
-	if is_dead or not strelok:
+	if not body.is_in_group("Player"):
 		return
 
-	# Проверяем группу Player у объекта или его родителя
-	var current_node: Node = body
+	var shoot = scene.instantiate()
 
-	while current_node:
-		if current_node.is_in_group("Player"):
-			var shoot = scene.instantiate()
-			var markers: Array[Node2D] = [
-				marker_1,
-				marker_2,
-				marker_3
-			]
+	var markers: Array[Node2D] = [
+		marker_1,
+		marker_2,
+		marker_3
+	]
 
-			var selected_marker = markers.pick_random()
+	var selected_marker = markers.pick_random()
 
-			get_parent().add_child(shoot)
-			shoot.global_position = selected_marker.global_position
-			return
+	# Сначала устанавливаем позицию относительно будущего родителя
+	shoot.position = get_parent().to_local(selected_marker.global_position)
 
-		current_node = current_node.get_parent()
+	# Только потом добавляем пулю в сцену
+	get_parent().add_child(shoot)
 
 # Анимации
 func update_animation(direction: float) -> void:

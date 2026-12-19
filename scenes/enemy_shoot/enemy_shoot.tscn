@@ -80,13 +80,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7fikk"]
-size = Vector2(12, 17)
+size = Vector2(7.5, 14.2)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sen4i"]
 size = Vector2(800, 600)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nqdn3"]
-size = Vector2(16, 20)
+size = Vector2(8, 15)
 
 [node name="enemy" type="CharacterBody2D" unique_id=1389728824 node_paths=PackedStringArray("player_sprites", "enemy_sprites", "collision", "area_collision", "enemy_detector", "detector") groups=["Enemy"]]
 scale = Vector2(2, 2)
@@ -95,15 +95,15 @@ player_sprites = NodePath("EnemySprite")
 enemy_sprites = NodePath("EnemySprite")
 collision = NodePath("CollisionShape2D")
 area_collision = NodePath("Detector/CollisionShape2D")
-enemy_detector = NodePath("Detector")
-detector = NodePath("Detector")
+enemy_detector = NodePath("Area2D")
+detector = NodePath("Area2D")
 
 [node name="EnemySprite" type="AnimatedSprite2D" parent="." unique_id=127226721]
 sprite_frames = SubResource("SpriteFrames_uip2v")
 animation = &"Run"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1817784835]
-position = Vector2(0, 1.25)
+position = Vector2(0, 0.875)
 shape = SubResource("RectangleShape2D_7fikk")
 debug_color = Color(0.942514, 1.13589e-05, 0.605794, 0.42)
 

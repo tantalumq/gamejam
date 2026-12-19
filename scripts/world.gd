@@ -79,6 +79,7 @@ func _on_player_died() -> void:
 
 	# Убиваем всех врагов
 	kill_all_enemies()
+	
 
 	# Закрываем экран
 	await animate_shader(radius_end, radius_start)
