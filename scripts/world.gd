@@ -63,7 +63,9 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
+	#if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
+	#	_on_player_died()
+	if event.is_action_pressed("restart"):
 		_on_player_died()
 	if event.is_action_pressed("esc"):
 		create_scene("res://scenes/pause.tscn")

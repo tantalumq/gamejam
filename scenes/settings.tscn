@@ -19,7 +19,7 @@ shader_parameter/h_line_scroll_rate = -0.02
 shader_parameter/horizon_y_uv = 0.25
 shader_parameter/fade_horizon_y_uv = 0.75
 
-[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left") groups=["Settings"]]
+[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left", "button_restart") groups=["Settings"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,6 +30,7 @@ script = ExtResource("1_r6d6q")
 button_jump = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump")
 button_right = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right")
 button_left = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left")
+button_restart = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4/Button_Restart")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1216881407]
 layout_mode = 0
@@ -112,6 +113,23 @@ theme_override_fonts/font = ExtResource("3_6wm04")
 theme_override_font_sizes/font_size = 100
 text = "D"
 
+[node name="HBoxContainer4" type="HBoxContainer" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1939113933]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=237432502]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Рестарт:"
+
+[node name="Button_Restart" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4" unique_id=803411954]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "D"
+
 [node name="Label" type="Label" parent="." unique_id=642660712]
 layout_mode = 0
 offset_right = 1915.0
@@ -138,4 +156,5 @@ text = "Назад
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump" to="." method="_on_button_jump_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right" to="." method="_on_button_right_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left" to="." method="_on_button_left_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4/Button_Restart" to="." method="_on_button_restart_pressed"]
 [connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
