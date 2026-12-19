@@ -3,7 +3,7 @@ extends Node2D
 @export var level: PackedScene
 @export var settings: PackedScene
 
-
+var sound = load("res://scenes/begin/background.mp3")
 func _on_play_button_pressed() -> void:
 	if level:
 		get_tree().change_scene_to_packed(level)
@@ -25,3 +25,5 @@ func _process(delta: float) -> void:
 
 func _on_begin_animation_finished(anim_name: StringName) -> void:
 	$Sprite2D.mouse_filter = 2
+	$Begin.stream = sound
+	$Begin.play()

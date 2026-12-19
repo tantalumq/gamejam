@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d0cskwb23y45w" path="res://assets/sprites/Enemy/Enemy_Idle.png" id="5_t7ilk"]
 [ext_resource type="Texture2D" uid="uid://bnb580ffqaahb" path="res://assets/sprites/Enemy/Enemy_Jump.png" id="6_coak4"]
 [ext_resource type="Texture2D" uid="uid://c5dnpnrqvomhs" path="res://assets/sprites/Enemy/Enemy_Run.png" id="7_52lhp"]
+[ext_resource type="AudioStream" uid="uid://bhuluwuilois2" path="res://scenes/bb.mp3" id="8_coak4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sxvnq"]
 atlas = ExtResource("2_kjwfp")
@@ -221,5 +222,10 @@ initial_velocity_min = 35.0
 initial_velocity_max = 95.0
 scale_amount_min = 1.5
 scale_amount_max = 3.0
+
+[node name="Bb" type="AudioStreamPlayer" parent="." unique_id=294956734]
+stream = ExtResource("8_coak4")
+autoplay = true
+parameters/looping = true
 
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
