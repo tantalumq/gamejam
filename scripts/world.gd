@@ -61,9 +61,12 @@ func _on_player_died() -> void:
 
 	is_transitioning = true
 
-	# Отправляем смерть всем врагам
+	# Блокируем управление игроком
+	lock_all_controls()
+
+	# Убиваем всех врагов
 	kill_all_enemies()
-	
+
 	# Закрываем экран
 	await animate_shader(radius_end, radius_start)
 
@@ -76,6 +79,12 @@ func _on_player_died() -> void:
 
 	# Открываем экран
 	await animate_shader(radius_start, radius_end)
+
+	# Сбрасываем скорость игрока
+	player1.velocity = Vector2.ZERO
+
+	# Разрешаем управление только после завершения перехода
+	unlock_all_controls()
 
 	is_transitioning = false
 
@@ -99,3 +108,18 @@ func kill_all_enemies() -> void:
 	for enemy in enemies:
 		if is_instance_valid(enemy) and enemy.has_method("die"):
 			enemy.die()
+
+func lock_all_controls() -> void:
+	player1.lock_controls()
+
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.has_method("lock_controls"):
+			enemy.lock_controls()
+
+
+func unlock_all_controls() -> void:
+	player1.unlock_controls()
+
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.has_method("unlock_controls"):
+			enemy.unlock_controls()
