@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://d3huupmg5a75n"]
 
+[ext_resource type="Script" uid="uid://ie2legse3vgo" path="res://scripts/level_exit.gd" id="1_lpw2s"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tvabn"]
 size = Vector2(12, 20)
 
 [node name="LevelExit" type="Area2D" unique_id=1790566953]
+script = ExtResource("1_lpw2s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=845879204]
 position = Vector2(0, 1)
