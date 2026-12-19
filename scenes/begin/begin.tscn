@@ -372,10 +372,9 @@ text = "Настройки"
 
 [node name="Sprite2D" type="TextureRect" parent="." unique_id=1838503712]
 material = SubResource("ShaderMaterial_xn6b6")
-offset_left = 5.000061
-offset_top = -6.0
-offset_right = 21.000061
-offset_bottom = 10.0
+offset_left = 6.127358e-05
+offset_right = 16.000061
+offset_bottom = 16.0
 scale = Vector2(121.06249, 67.62501)
 mouse_filter = 0
 texture = ExtResource("6_wgxqb")
