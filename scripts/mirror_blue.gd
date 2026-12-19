@@ -59,6 +59,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				level._on_mirror_blue_blue_mirror_player(body)
 		else:
 			blue_mirror_player.emit(body)
+		if body.is_in_group("Player"):
+			get_tree().call_group("Camera", "portal_fx", Color(0.2, 0.55, 1.0, 0.22))
 		if delete_after_use:
 			_set_active(false)
 

@@ -60,6 +60,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		get_parent().add_child(ef)
 		ef.set_meta("type", 0)
 		body.flip()
+		if body.is_in_group("Player"):
+			get_tree().call_group("Camera", "portal_fx", Color(0.65, 0.25, 1.0, 0.22))
 		if delete_after_use:
 			_set_active(false)
 

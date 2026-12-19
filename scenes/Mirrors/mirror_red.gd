@@ -63,6 +63,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		var ef = effect.instantiate()
 		get_parent().add_child(ef)
 		ef.set_meta("type", 1)
+		if body.is_in_group("Player"):
+			get_tree().call_group("Camera", "portal_fx", Color(1.0, 0.3, 0.15, 0.22))
 		if delete_after_use:
 			_set_active(false)
 
