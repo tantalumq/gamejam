@@ -192,3 +192,21 @@ func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
 
 	# Переключаем прозрачность миров
 	set_world(false)
+
+
+func _on_mirror_flip_flip_mirror(body: Node2D) -> void:
+	var player := body as Player
+	if not player:
+		return
+	
+	# Переворачиваем гравитацию и прыжок
+	#player.gravity *= -1
+	#player.jump_velocity *= -1
+#
+	## Переворачиваем определение пола и потолка
+	#player.up_direction *= -1
+#
+	## Сбрасываем вертикальную скорость
+	#player.velocity.y = 0
+	
+	player.flip()
