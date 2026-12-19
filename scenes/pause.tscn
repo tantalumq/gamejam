@@ -49,6 +49,13 @@ layout_mode = 2
 theme_override_constants/separation = 20
 alignment = 1
 
+[node name="ContinueButton" type="Button" parent="Panel/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1607531175]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_f1d2v")
+theme_override_font_sizes/font_size = 100
+text = "Продолжить"
+
 [node name="SettingButton" type="Button" parent="Panel/MarginContainer2/HBoxContainer/VBoxContainer" unique_id=177309523]
 custom_minimum_size = Vector2(125, 100)
 layout_mode = 2
@@ -64,5 +71,6 @@ theme_override_font_sizes/font_size = 100
 text = "Главное Меню
 "
 
+[connection signal="pressed" from="Panel/MarginContainer2/HBoxContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="Panel/MarginContainer2/HBoxContainer/VBoxContainer/SettingButton" to="." method="_on_setting_button_pressed"]
 [connection signal="pressed" from="Panel/MarginContainer2/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

@@ -23,3 +23,9 @@ func _on_setting_button_pressed() -> void:
 	if settings:
 		var settings_scene := settings.instantiate()
 		add_child(settings_scene)
+
+
+func _on_continue_button_pressed() -> void:
+	get_viewport().set_input_as_handled()
+	get_tree().paused = false
+	queue_free()
