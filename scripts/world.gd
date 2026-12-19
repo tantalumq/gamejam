@@ -1,0 +1,101 @@
+extends Node2D
+
+@export var player1: Player
+@export var player1_pos: Vector2
+
+@export var dark: Sprite2D
+
+
+@export_group("Настройки анимации шейдера")
+@export var radius_start: float = 0.0
+@export var radius_end: float = 1.5
+@export var radius_duration: float = 1.0
+
+
+@export_group("Враги")
+@export var enemies: Array[CharacterBody2D] = []
+
+
+var is_transitioning: bool = false
+var enemy_spawn_positions: Dictionary = {}
+
+
+func _ready() -> void:
+	save_enemy_positions()
+
+	dark.visible = true
+
+	player1.global_position = player1_pos
+	if not player1.died.is_connected(_on_player_died):
+		player1.died.connect(_on_player_died)
+
+	animate_shader(radius_start, radius_end)
+
+
+func animate_shader(from: float, to: float) -> void:
+	if not dark or not dark.material is ShaderMaterial:
+		return
+
+	var dark_shader := dark.material as ShaderMaterial
+
+	dark_shader.set_shader_parameter("radius", from)
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_method(
+		func(value: float) -> void:
+			dark_shader.set_shader_parameter("radius", value),
+			from,
+			to,
+			radius_duration
+	)
+
+	await tween.finished
+
+
+func _on_player_died() -> void:
+	if is_transitioning:
+		return
+
+	is_transitioning = true
+
+	# Отправляем смерть всем врагам
+	kill_all_enemies()
+	
+	# Закрываем экран
+	await animate_shader(radius_end, radius_start)
+
+	# Возвращаем игрока
+	player1.global_position = player1_pos
+	player1.respawn()
+
+	# Возвращаем врагов
+	respawn_enemies()
+
+	# Открываем экран
+	await animate_shader(radius_start, radius_end)
+
+	is_transitioning = false
+
+
+func save_enemy_positions() -> void:
+	enemy_spawn_positions.clear()
+
+	for enemy in enemies:
+		if is_instance_valid(enemy):
+			enemy_spawn_positions[enemy] = enemy.global_position
+
+
+func respawn_enemies() -> void:
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy_spawn_positions.has(enemy):
+			enemy.global_position = enemy_spawn_positions[enemy]
+			enemy.respawn()
+			enemy.velocity = Vector2.ZERO
+
+func kill_all_enemies() -> void:
+	for enemy in enemies:
+		if is_instance_valid(enemy) and enemy.has_method("die"):
+			enemy.die()
