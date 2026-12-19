@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://l6wv0gp2u6ag"]
 
 [ext_resource type="Shader" uid="uid://detjgu2otwj7w" path="res://scenes/begin/begin.gdshader" id="1_7jlu2"]
+[ext_resource type="Script" uid="uid://dq86xpu1yktg3" path="res://scenes/begin/begin.gd" id="1_35awj"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="1_fojrt"]
 [ext_resource type="Texture2D" uid="uid://c8vmnqfl2d70o" path="res://assets/textures/banners/img_begin.png" id="1_l8mcf"]
 [ext_resource type="FontFile" uid="uid://qmo05ddv0uei" path="res://fonts/ft_deltarunecyrillic.ttf" id="2_em7bw"]
+[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="2_urv1n"]
 [ext_resource type="Script" uid="uid://cbti4dyw7d4u6" path="res://scenes/begin/image.gd" id="2_wgxqb"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="3_tj1h5"]
 [ext_resource type="AudioStream" uid="uid://p48thkkp1snd" path="res://scenes/begin/begin.mp3" id="4_em7bw"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="6_wgxqb"]
+[ext_resource type="FontFile" uid="uid://cgpafm40ppucl" path="res://fonts/ft_RUBIKDIRT-REGULAR.TTF" id="10_urv1n"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_8mpcr"]
 shader = ExtResource("1_7jlu2")
@@ -312,6 +315,8 @@ _data = {
 }
 
 [node name="begin" type="Node2D" unique_id=1550479915]
+script = ExtResource("1_35awj")
+level = ExtResource("2_urv1n")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=559905050]
 offset_right = 1933.0
@@ -330,9 +335,30 @@ offset_left = 503.0
 offset_top = 66.0
 offset_right = 1415.0
 offset_bottom = 189.0
-theme_override_fonts/font = ExtResource("3_tj1h5")
+theme_override_fonts/font = ExtResource("10_urv1n")
 theme_override_font_sizes/font_size = 108
 text = "Mirror obstacle"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1659137265]
+offset_left = 27.000015
+offset_top = 6.0
+offset_right = 1894.0
+offset_bottom = 1052.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=1317147522]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=2033333557]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=1699475421]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_urv1n")
+theme_override_font_sizes/font_size = 100
+text = "Играть"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=520374164]
 material = SubResource("ShaderMaterial_xn6b6")
@@ -374,3 +400,5 @@ speed_scale = 2.17
 [node name="Begin" type="AudioStreamPlayer" parent="." unique_id=1165524228]
 stream = ExtResource("4_em7bw")
 autoplay = true
+
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
