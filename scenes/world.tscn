@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://1j4ykjpeku6i" path="res://scripts/world.gd" id="1_4wyf3"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://ulyu5ldwowl3" path="res://scenes/Mirrors/mirror_red.tscn" id="2_qfnet"]
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="2_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://dr1jt3pplvuld" path="res://scenes/Mirrors/mirror_blue.tscn" id="3_i7141"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_k0juu"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_71j4m"]
 
@@ -23,6 +25,24 @@ tile_size = Vector2i(8, 8)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_vuq28")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qfnet"]
+texture = ExtResource("1_nnsk1")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSet" id="TileSet_i7141"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 2
+physics_layer_0/collision_mask = 2
+sources/0 = SubResource("TileSetAtlasSource_qfnet")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("4_k0juu")
 shader_parameter/center = Vector2(0.5, 0.5)
@@ -36,7 +56,7 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies", "tilemap_blue", "tilemap_red")]
 script = ExtResource("1_4wyf3")
 player1 = NodePath("Player")
 player1_pos = Vector2(31, 145)
@@ -44,36 +64,41 @@ dark = NodePath("CanvasLayer/Sprite2D")
 radius_end = 1.55
 radius_duration = 0.7
 enemies = [NodePath("Enemy1")]
+tilemap_blue = NodePath("TileMap")
+tilemap_red = NodePath("TileMap2")
+
+[node name="Mirrors" type="Node2D" parent="." unique_id=1659166657]
+
+[node name="MirrorRed" parent="Mirrors" unique_id=381449240 instance=ExtResource("2_qfnet")]
+position = Vector2(230, 148)
+
+[node name="MirrorBlue" parent="Mirrors" unique_id=1461594634 instance=ExtResource("3_i7141")]
+position = Vector2(247, 100)
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=1001121623]
-tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAAAAAAAAASABMAAAAAAAAAAAATABMAAAAAAAAAAAAUABMAAAAAAAAAAAAUABIAAAAAAAAAAAATABIAAAAAAAAAAAASABIAAAAAAAAAAAARABIAAAAAAAAAAAAQABIAAAAAAAAAAAAPABIAAAAAAAAAAAAOABIAAAAAAAAAAAANABIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_4wyf3")
 rendering_quadrant_size = 8
 
-[node name="TileMap" type="TileMapLayer" parent="TileMap" unique_id=1133580898]
-tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAA=")
-tile_set = SubResource("TileSet_4wyf3")
+[node name="TileMap2" type="TileMapLayer" parent="." unique_id=1133580898]
+tile_map_data = PackedByteArray("AAAAABQAAAAAAAEAAAABABQAAAAAAAEAAAACABQAAAAAAAEAAAADABQAAAAAAAEAAAAEABQAAAAAAAEAAAAFABQAAAAAAAEAAAAGABQAAAAAAAEAAAAHABQAAAAAAAEAAAAIABQAAAAAAAEAAAAJABQAAAAAAAEAAAAKABQAAAAAAAEAAAALABQAAAAAAAEAAAAMABQAAAAAAAEAAAANABQAAAAAAAEAAAAOABQAAAAAAAEAAAARABQAAAAAAAEAAAASABQAAAAAAAEAAAATABQAAAAAAAEAAAAUABQAAAAAAAEAAAAVABQAAAAAAAEAAAAaABQAAAAAAAEAAAAbABQAAAAAAAEAAAAcABQAAAAAAAEAAAAdABQAAAAAAAEAAAAeABQAAAAAAAEAAAAfABQAAAAAAAEAAAAgABQAAAAAAAEAAAAhABQAAAAAAAEAAAAiABQAAAAAAAEAAAAjABQAAAAAAAEAAAAkABQAAAAAAAEAAAAlABQAAAAAAAEAAAAmABQAAAAAAAEAAAAnABQAAAAAAAEAAAAZABQAAAAAAAEAAAAYABQAAAAAAAEAAAAXABQAAAAAAAEAAAAWABQAAAAAAAEAAAAQABQAAAAAAAEAAAAPABQAAAAAAAEAAAAXABAAAAAAAAEAAAAXAA8AAAAAAAEAAAAYAA8AAAAAAAEAAAAYABAAAAAAAAEAAAAZABAAAAAAAAEAAAAZAA8AAAAAAAEAAAAaAA8AAAAAAAEAAAAbAA8AAAAAAAEAAAAcAA8AAAAAAAEAAAAdAA8AAAAAAAEAAAAeAA8AAAAAAAEAAAAfAA8AAAAAAAEAAAAfAA4AAAAAAAEAAAAeAA4AAAAAAAEAAAAdAA4AAAAAAAEAAAAgAA4AAAAAAAEAAAAhAA4AAAAAAAEAAAAhAA8AAAAAAAEAAAAgAA8AAAAAAAEAAAAUABMAAAAAAAEAAAATABMAAAAAAAEAAAATABIAAAAAAAEAAAAUABIAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_i7141")
 rendering_quadrant_size = 8
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("2_rwgxs")]
 position = Vector2(31, 145)
-move_speed = 100.0
-coyote_time = 0.1
-jump_buffer_time = 0.1
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("2_rwgxs")]
 modulate = Color(1, 0, 0, 1)
-position = Vector2(221, 137)
-move_speed = 100.0
+position = Vector2(348, 211)
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
-coyote_time = 0.1
-jump_buffer_time = 0.1
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692397875]
 follow_viewport_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1528736240]
+visible = false
 material = SubResource("ShaderMaterial_71j4m")
 position = Vector2(160.5, 90)
 scale = Vector2(20.0625, 11.25)
@@ -86,4 +111,6 @@ zoom = Vector2(6, 6)
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_71j4m")]
 position = Vector2(314, 148)
 
+[connection signal="red_mirror_player" from="Mirrors/MirrorRed" to="." method="_on_mirror_red_red_mirror_player"]
+[connection signal="blue_mirror_player" from="Mirrors/MirrorBlue" to="." method="_on_mirror_blue_blue_mirror_player"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
