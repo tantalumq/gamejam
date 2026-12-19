@@ -226,6 +226,7 @@ scale_amount_max = 3.0
 [node name="Bb" type="AudioStreamPlayer" parent="." unique_id=294956734]
 stream = ExtResource("8_coak4")
 autoplay = true
+bus = &"Music"
 parameters/looping = true
 
 [connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]

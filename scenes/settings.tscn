@@ -19,7 +19,7 @@ shader_parameter/h_line_scroll_rate = -0.02
 shader_parameter/horizon_y_uv = 0.25
 shader_parameter/fade_horizon_y_uv = 0.75
 
-[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left", "button_restart") groups=["Settings"]]
+[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left", "button_restart", "music_slider") groups=["Settings"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,6 +31,7 @@ button_jump = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContain
 button_right = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right")
 button_left = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left")
 button_restart = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4/Button_Restart")
+music_slider = NodePath("MarginContainer2/HBoxContainer/VBoxContainer2/HBoxContainer/MusicSlider")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1216881407]
 layout_mode = 0
