@@ -27,3 +27,7 @@ func _on_begin_animation_finished(anim_name: StringName) -> void:
 	$Sprite2D.mouse_filter = 2
 	$Begin.stream = sound
 	$Begin.play()
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()

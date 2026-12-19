@@ -19,7 +19,7 @@ shader_parameter/h_line_scroll_rate = -0.02
 shader_parameter/horizon_y_uv = 0.25
 shader_parameter/fade_horizon_y_uv = 0.75
 
-[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left", "button_restart") groups=["Settings"]]
+[node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left", "button_restart", "music_slider") groups=["Settings"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,6 +31,7 @@ button_jump = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContain
 button_right = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right")
 button_left = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left")
 button_restart = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer4/Button_Restart")
+music_slider = NodePath("MarginContainer2/HBoxContainer/VBoxContainer2/HBoxContainer/MusicSlider")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1216881407]
 layout_mode = 0
@@ -57,6 +58,25 @@ offset_bottom = 1043.0
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=2005735436]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=1994126089]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="VBoxContainer" parent="MarginContainer2/HBoxContainer/VBoxContainer2" unique_id=1708769665]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer2/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=1988906838]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Громкость музыки"
+
+[node name="MusicSlider" type="HSlider" parent="MarginContainer2/HBoxContainer/VBoxContainer2/HBoxContainer" unique_id=962675921]
+custom_minimum_size = Vector2(0, 89)
+layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=1072238606]
 layout_mode = 2
@@ -153,6 +173,7 @@ theme_override_font_sizes/font_size = 100
 text = "Назад
 "
 
+[connection signal="value_changed" from="MarginContainer2/HBoxContainer/VBoxContainer2/HBoxContainer/MusicSlider" to="." method="_on_music_slider_value_changed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump" to="." method="_on_button_jump_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right" to="." method="_on_button_right_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left" to="." method="_on_button_left_pressed"]

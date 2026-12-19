@@ -370,6 +370,13 @@ theme_override_fonts/font = ExtResource("10_urv1n")
 theme_override_font_sizes/font_size = 100
 text = "Настройки"
 
+[node name="ExitButton" type="Button" parent="MarginContainer2/HBoxContainer/VBoxContainer" unique_id=2019627764]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("10_urv1n")
+theme_override_font_sizes/font_size = 100
+text = "Выйти из игры"
+
 [node name="Sprite2D" type="TextureRect" parent="." unique_id=1838503712]
 material = SubResource("ShaderMaterial_xn6b6")
 offset_left = 6.127358e-05
@@ -413,7 +420,9 @@ speed_scale = 2.17
 [node name="Begin" type="AudioStreamPlayer" parent="." unique_id=1165524228]
 stream = ExtResource("4_em7bw")
 autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/SettingButton" to="." method="_on_setting_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="animation_finished" from="begin" to="." method="_on_begin_animation_finished"]
