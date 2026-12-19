@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b00pcsvv2en3m"]
+
+[ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="1_w8qo6"]
+
+[node name="Area3D" type="Area3D" unique_id=910031860]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=434033649]
+texture = ExtResource("1_w8qo6")
