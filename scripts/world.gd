@@ -175,22 +175,23 @@ func set_world(red_active: bool) -> void:
 		return
 
 	if red_active:
-		tilemap_red.show()
+		tilemap_red.self_modulate = Color(1, 1, 1, 1)
+		tilemap_blue.self_modulate = Color(1, 1, 1, 0)
 		tilemap_red.set_collision_enabled(true)
-		tilemap_blue.hide()
 		tilemap_blue.set_collision_enabled(false)
-				# Красный мир активен
+	else:
+		tilemap_blue.self_modulate = Color(1, 1, 1, 1)
+		tilemap_red.self_modulate = Color(1, 1, 1, 0)
+		tilemap_blue.set_collision_enabled(true)
+		tilemap_red.set_collision_enabled(false)
+
+		# Красный мир активен
 		#tilemap_red.modulate.a8 = 255
 		#tilemap_blue.modulate.a8 = 125
 #
 		## Прозрачный мир рисуется поверх
 		#tilemap_red.z_index = -2
 		#tilemap_blue.z_index = -1
-	else:
-		tilemap_blue.show()
-		tilemap_blue.set_collision_enabled(true)
-		tilemap_red.hide()
-		tilemap_red.set_collision_enabled(false)
 		# Синий мир активен
 		#tilemap_blue.modulate.a8 = 255
 		#tilemap_red.modulate.a8 = 125
