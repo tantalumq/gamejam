@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://doxbxq3jqm3sk" path="res://scenes/lvl/switch2.gd" id="8_60dln"]
 [ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="9_v3kiu"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="10_v3kiu"]
+[ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="12_pfp0s"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("4_60dln")
@@ -275,11 +276,17 @@ sources/0 = SubResource("TileSetAtlasSource_rwgxs")
 sources/1 = SubResource("TileSetScenesCollectionSource_l714g")
 sources/2 = SubResource("TileSetAtlasSource_sv8ja")
 
-[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX2" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = ExtResource("1_2u7vg")
 player1 = NodePath("Player")
 dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("Enemy1")]
+
+[node name="Image" type="Sprite2D" parent="." unique_id=1260287665]
+z_index = -2
+position = Vector2(321.45313, 244.5)
+scale = Vector2(1.7395834, 1.7395834)
+texture = ExtResource("12_pfp0s")
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("3_l714g")]
 position = Vector2(36, 253)
