@@ -205,6 +205,8 @@ func respawn() -> void:
 func lock_controls() -> void:
 	controls_locked = true
 	velocity = Vector2.ZERO
+	if active_sprite:
+		active_sprite.play(&"Idle")
 
 # Разблокировка управления
 func unlock_controls() -> void:

@@ -52,6 +52,7 @@ func _ready() -> void:
 	# Показываем нужный спрайт
 	if active_sprite:
 		active_sprite.show()
+		active_sprite.play(&"Idle")
 
 func _physics_process(delta: float) -> void:
 	if is_dead or controls_locked:
@@ -128,6 +129,8 @@ func respawn() -> void:
 	velocity = Vector2.ZERO
 	is_dead = false
 	visible = true
+	if active_sprite:
+		active_sprite.play(&"Idle")
 	detector.set_deferred("monitoring", true)
 	detector.set_deferred("monitorable", true)
 
@@ -135,6 +138,8 @@ func respawn() -> void:
 func lock_controls() -> void:
 	controls_locked = true
 	velocity = Vector2.ZERO
+	if active_sprite:
+		active_sprite.play(&"Idle")
 
 
 func unlock_controls() -> void:
