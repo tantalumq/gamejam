@@ -32,7 +32,6 @@ enemies = [NodePath("Enemy1")]
 position = Vector2(66, 253)
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("3_fom7v")]
-modulate = Color(1, 0, 0, 1)
 position = Vector2(558, 254)
 left_action = &"move_right_2d"
 right_action = &"move_left_2d"
