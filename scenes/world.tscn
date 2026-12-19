@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="1_nnsk1"]
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="2_rwgxs"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_k0juu"]
+[ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_71j4m"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_vuq28"]
 texture = ExtResource("1_nnsk1")
@@ -81,5 +82,8 @@ texture = ExtResource("1_nnsk1")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1114220138]
 position = Vector2(160, 90)
 zoom = Vector2(6, 6)
+
+[node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_71j4m")]
+position = Vector2(314, 148)
 
 [connection signal="died" from="Player" to="." method="_on_player_died"]

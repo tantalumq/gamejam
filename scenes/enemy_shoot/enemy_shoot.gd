@@ -23,6 +23,9 @@ var scene = preload("res://scenes/enemy_shoot/shoot.tscn")
 @export var collision: CollisionShape2D
 @export var enemy_detector: Area2D
 
+@onready var marker_1 = $"1"
+@onready var marker_2 = $"2"
+@onready var marker_3 = $"3"
 @onready var detect = $Detector/CollisionShape2D
 var strelok = true
 
@@ -75,13 +78,15 @@ func _physics_process(delta: float) -> void:
 func cycle():
 	while strelok:
 		detect.set_disabled(false)
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1).timeout
 		detect.set_disabled(true)
 		
 func _on_detector_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		var shoot = scene.instantiate()
-		add_child(shoot)
+		var s = [marker_1 , marker_2, marker_3]
+		shoot.set_global_position(s[randi_range(0,2)].get_global_position())
+		get_parent().add_child(shoot)
 
 # Смерть игрока
 func die() -> void:

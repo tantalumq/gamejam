@@ -4,7 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://beee4w6q1cjxh" path="res://scenes/player_2d.tscn" id="2_hrf72"]
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="3_r2krp"]
 [ext_resource type="PackedScene" uid="uid://c0f5wlxy0flwf" path="res://scenes/enemy_shoot/enemy_shoot.tscn" id="4_6namc"]
-[ext_resource type="PackedScene" uid="uid://dx6r65t1flive" path="res://scenes/enemy_shoot/shoot.tscn" id="5_hrf72"]
+[ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_hrf72"]
+[ext_resource type="Script" uid="uid://cbk3mvye6e8ud" path="res://scenes/lvl/switch.gd" id="6_6namc"]
+[ext_resource type="Texture2D" uid="uid://btp0yvnsyf8gg" path="res://assets/textures/icons/img_Domik.jpg" id="6_r2krp"]
 
 [sub_resource type="GDScript" id="GDScript_s7cis"]
 script/source = "extends Node2D
@@ -140,6 +142,46 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
+[sub_resource type="Animation" id="Animation_r2krp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ImgDomik:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.035, 0.035)]
+}
+
+[sub_resource type="Animation" id="Animation_6namc"]
+resource_name = "domik"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ImgDomik:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.035, 0.035), Vector2(-0.035, 0.035)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ysbf"]
+_data = {
+&"RESET": SubResource("Animation_r2krp"),
+&"domik": SubResource("Animation_6namc")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s5ki7"]
+size = Vector2(22, 22)
+
 [node name="Lvl1" type="Node2D" unique_id=1837349691 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = SubResource("GDScript_s7cis")
 player1 = NodePath("Player")
@@ -147,19 +189,37 @@ dark = NodePath("CanvasLayer/Sprite2D")
 enemies = [NodePath("enemy_shoot")]
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=1114270249]
-tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAAfABMAAAAAAAAAAAAeABMAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAfABEAAAAAAAAAAAAeABEAAAAAAAAAAAAfABAAAAAAAAAAAAAeABAAAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAeAA4AAAAAAAAAAAAfAA4AAAAAAAAAAAAeAA0AAAAAAAAAAAAfAA0AAAAAAAAAAAAfAAwAAAAAAAAAAAAeAAwAAAAAAAAAAAAdAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAcAAsAAAAAAAAAAAAgAAwAAAAAAAAAAAAhAAwAAAAAAAAAAAAhAAsAAAAAAAAAAAAhAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAcAAkAAAABAAEAAAAcAAgAAAABAAEAAAAcAAcAAAABAAEAAAAcAAYAAAABAAEAAAAdAAYAAAABAAEAAAAeAAYAAAABAAEAAAAfAAYAAAABAAEAAAAgAAYAAAABAAEAAAAhAAYAAAABAAEAAAAhAAcAAAABAAEAAAAhAAgAAAABAAEAAAAhAAkAAAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAAAAAAAAAXABQAAAAAAAAAAAAYABQAAAAAAAAAAAAZABQAAAAAAAAAAAAaABQAAAAAAAAAAAAbABQAAAAAAAAAAAAcABQAAAAAAAAAAAAdABQAAAAAAAAAAAAeABQAAAAAAAAAAAAfABQAAAAAAAAAAAAgABQAAAAAAAAAAAAhABQAAAAAAAAAAAAiABQAAAAAAAAAAAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAnABQAAAAAAAAAAAAAABQAAAAAAAAAAAAfABMAAAAAAAAAAAAeABMAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAfABEAAAAAAAAAAAAeABEAAAAAAAAAAAAfABAAAAAAAAAAAAAeABAAAAAAAAAAAAAeAA8AAAAAAAAAAAAfAA8AAAAAAAAAAAAeAA4AAAAAAAAAAAAfAA4AAAAAAAAAAAAeAA0AAAAAAAAAAAAfAA0AAAAAAAAAAAAfAAwAAAAAAAAAAAAeAAwAAAAAAAAAAAAdAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAcAAsAAAAAAAAAAAAgAAwAAAAAAAAAAAAhAAwAAAAAAAAAAAAhAAsAAAAAAAAAAAAhAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAgABAAAAAAAAAAAAAhABAAAAAAAAAAAAAiABAAAAAAAAAAAAAnABMAAAAAAAAAAAAnABIAAAAAAAAAAAAnABEAAAAAAAAAAAAnABAAAAAAAAAAAAAnAA8AAAAAAAAAAAAnAA4AAAAAAAAAAAAnAA0AAAAAAAAAAAAnAAwAAAAAAAAAAAAnAAsAAAAAAAAAAAAnAAoAAAAAAAAAAAAnAAkAAAAAAAAAAAAnAAgAAAAAAAAAAAAnAAcAAAAAAAAAAAAnAAYAAAAAAAAAAAAnAAUAAAAAAAAAAAAnAAQAAAAAAAAAAAAnAAMAAAAAAAAAAAAnAAAAAAAAAAAAAAAnAAEAAAAAAAAAAAAnAAIAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_1428t")
 rendering_quadrant_size = 8
 
+[node name="TileMap2" type="TileMapLayer" parent="." unique_id=2028606520]
+tile_map_data = PackedByteArray("AAAcAAkAAAABAAEAAAAcAAgAAAABAAEAAAAeAAYAAAABAAEAAAAhAAkAAAABAAEAAAAhAAgAAAABAAEAAAAfAAYAAAABAAEAAAAdAAcAAAABAAEAAAAgAAcAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_1428t")
+rendering_quadrant_size = 8
+
+[node name="TileMap3" type="TileMapLayer" parent="." unique_id=926524633]
+visible = false
+tile_map_data = PackedByteArray("AAANAA8AAAABAAAAAAAOAA8AAAABAAAAAAAPAA8AAAABAAAAAAAQAA8AAAABAAAAAAASAAwAAAABAAAAAAATAAwAAAABAAAAAAAUAAwAAAABAAAAAAAXAAoAAAABAAAAAAAYAAoAAAABAAAAAAAZAAoAAAABAAAAAAAVAAwAAAABAAAAAAAaAAoAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_1428t")
+rendering_quadrant_size = 8
+collision_enabled = false
+
 [node name="Player" parent="." unique_id=1886080669 groups=["Player"] instance=ExtResource("2_hrf72")]
-position = Vector2(31, 145)
+position = Vector2(31, 150)
 move_speed = 100.0
-coyote_time = 0.1
+jump_velocity = -301.0
+gravity = 850.0
+coyote_time = 0.2
 jump_buffer_time = 0.1
 
 [node name="enemy_shoot" parent="." unique_id=1389728824 instance=ExtResource("4_6namc")]
 position = Vector2(249, 86)
 move_speed = 100.0
+jump_velocity = -300.0
+gravity = 900.0
+left_action = &"move_right_2d"
+right_action = &"move_left_2d"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1939764674]
 follow_viewport_enabled = true
@@ -171,9 +231,28 @@ position = Vector2(166, 90.5)
 scale = Vector2(21, 11.5625)
 texture = ExtResource("1_tdlq3")
 
+[node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_hrf72")]
+position = Vector2(306, 149)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1833070707]
 position = Vector2(160, 90)
 zoom = Vector2(6, 6)
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
 
-[node name="box" parent="." unique_id=1813141873 instance=ExtResource("5_hrf72")]
-position = Vector2(214, 31)
+[node name="switch" type="Area2D" parent="." unique_id=1730481178]
+position = Vector2(208, 145)
+script = ExtResource("6_6namc")
+
+[node name="ImgDomik" type="Sprite2D" parent="switch" unique_id=2144824770]
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("6_r2krp")
+
+[node name="anim_switch" type="AnimationPlayer" parent="switch" unique_id=226697097]
+libraries/ = SubResource("AnimationLibrary_3ysbf")
+autoplay = &"domik"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="switch" unique_id=816328253]
+shape = SubResource("RectangleShape2D_s5ki7")
+
+[connection signal="body_entered" from="switch" to="switch" method="_on_body_entered"]
