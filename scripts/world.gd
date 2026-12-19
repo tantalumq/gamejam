@@ -91,7 +91,9 @@ func _on_player_died() -> void:
 
 	# Возвращаем врагов
 	respawn_enemies()
-		
+	
+	await get_tree().create_timer(0.1).timeout
+	
 	# Возвращаем игрока
 	player1.global_position = player1_pos
 	if tilemap_blue and tilemap_red:
