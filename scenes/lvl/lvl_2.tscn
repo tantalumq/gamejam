@@ -51,11 +51,7 @@ tile_set = SubResource("TileSet_4wyf3")
 rendering_quadrant_size = 8
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("3_3w3p1")]
-<<<<<<< HEAD
 position = Vector2(47, 252)
-=======
-position = Vector2(31, 126)
->>>>>>> 1ede095777833a9bb61203351b5630e112dc84fb
 
 [node name="Enemy1" parent="." unique_id=646138050 groups=["Enemy"] instance=ExtResource("3_3w3p1")]
 modulate = Color(1, 0, 0, 1)
@@ -64,7 +60,6 @@ left_action = &"move_right_2d"
 right_action = &"move_left_2d"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1692397875]
-visible = false
 follow_viewport_enabled = true
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1528736240]

@@ -7,12 +7,8 @@
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="4_cw8ei"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="5_hxgsg"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="7_0pd6u"]
-<<<<<<< HEAD
 [ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_2.tscn" id="7_cw8ei"]
 [ext_resource type="PackedScene" uid="uid://bpmym3uoh1n4v" path="res://scenes/tile_map.tscn" id="9_cw8ei"]
-=======
-[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_2.tscn" id="7_fom7v"]
->>>>>>> 1ede095777833a9bb61203351b5630e112dc84fb
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hxgsg"]
 texture = ExtResource("2_0pd6u")
@@ -48,7 +44,7 @@ shader_parameter/invert = true
 shader_parameter/falloff = 2.5
 shader_parameter/color = Color(0, 0, 0, 1)
 
-[node name="LevelX2" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
+[node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies")]
 script = ExtResource("1_rgg5t")
 player1 = NodePath("Player")
 dark = NodePath("CanvasLayer/Sprite2D")
@@ -85,14 +81,9 @@ position = Vector2(320, 180)
 zoom = Vector2(3, 3)
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_hxgsg")]
-<<<<<<< HEAD
 position = Vector2(611, 250)
 scale = Vector2(2, 2)
 next_level = ExtResource("7_cw8ei")
-=======
-position = Vector2(306, 125)
-next_level = ExtResource("7_fom7v")
->>>>>>> 1ede095777833a9bb61203351b5630e112dc84fb
 
 [node name="Label" type="Label" parent="." unique_id=155463097]
 texture_filter = 1
