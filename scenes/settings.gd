@@ -4,6 +4,7 @@ extends Control
 @export var button_jump: Button
 @export var button_right: Button
 @export var button_left: Button
+@export var button_restart: Button
 
 var current_action: StringName = &""
 var waiting_for_key: bool = false
@@ -40,6 +41,8 @@ func start_rebinding(action: StringName) -> void:
 			button_right.text = "..."
 		&"move_left_2d":
 			button_left.text = "..."
+		&"restart":
+			button_restart.text = "..."
 
 
 func _input(event: InputEvent) -> void:
@@ -88,6 +91,7 @@ func update_all_buttons() -> void:
 	update_button(&"jump_2d")
 	update_button(&"move_right_2d")
 	update_button(&"move_left_2d")
+	update_button(&"restart")
 
 
 # Обновление конкретной кнопки
@@ -101,6 +105,8 @@ func update_button(action: StringName) -> void:
 			target_button = button_right
 		&"move_left_2d":
 			target_button = button_left
+		&"restart":
+			target_button = button_restart
 		_:
 			return
 
@@ -126,3 +132,7 @@ func update_button(action: StringName) -> void:
 
 func _on_exit_pressed() -> void:
 	queue_free()
+
+
+func _on_button_restart_pressed() -> void:
+	start_rebinding(&"restart")
