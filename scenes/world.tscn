@@ -193,7 +193,6 @@ shader_parameter/color = Color(0, 0, 0, 1)
 [node name="LevelX" type="Node2D" unique_id=1054216023 node_paths=PackedStringArray("player1", "dark", "enemies", "tilemap_blue", "tilemap_red")]
 script = ExtResource("1_4wyf3")
 player1 = NodePath("Player")
-player1_pos = Vector2(31, 145)
 dark = NodePath("CanvasLayer/Sprite2D")
 radius_end = 1.55
 radius_duration = 0.7
@@ -254,6 +253,4 @@ position = Vector2(314, 148)
 
 [connection signal="red_mirror_player" from="Mirrors/MirrorRed" to="." method="_on_mirror_red_red_mirror_player"]
 [connection signal="blue_mirror_player" from="Mirrors/MirrorBlue" to="." method="_on_mirror_blue_blue_mirror_player"]
-[connection signal="flip_mirror" from="Mirrors/MirrorFlip" to="." method="_on_mirror_flip_flip_mirror"]
-[connection signal="flip_mirror" from="Mirrors/MirrorFlip2" to="." method="_on_mirror_flip_flip_mirror"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]

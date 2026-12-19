@@ -8,13 +8,13 @@ func _on_body_entered(body: Node2D) -> void:
 		$"../TileMap2".collision_enabled = false
 		
 		visible = false
-		monitoring = false
-		monitorable = false
+		set_deferred("monitoring", false) 
+		set_deferred("monitorable", false) 
 
 func _on_level_x_restart() -> void:
 	$"../TileMap2".visible = true
 	$"../TileMap2".collision_enabled = true
 	
 	visible = true
-	monitoring = true
-	monitorable = true
+	set_deferred("monitoring", true) 
+	set_deferred("monitorable", true) 
