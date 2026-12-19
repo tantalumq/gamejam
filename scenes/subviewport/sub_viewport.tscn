@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cy5r4pljcjxt6"]
+
+[ext_resource type="Shader" uid="uid://b6qigj2w22y8b" path="res://scenes/subviewport/sub_viewport.gdshader" id="1_f2sdk"]
+[ext_resource type="Script" uid="uid://cmemv68ixmmsl" path="res://scenes/subviewport/sub_viewport.gd" id="2_lo7u7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ble6a"]
+shader = ExtResource("1_f2sdk")
+shader_parameter/distortion_strength = 0.0
+shader_parameter/flow_speed = 1.2550000596125
+shader_parameter/noise_scale = 12.0
+shader_parameter/octaves = 6
+shader_parameter/persistence = 0.10000000149012
+shader_parameter/portal_color = Color(0.09296151, 0.19245383, 0.851, 1)
+shader_parameter/portal_color2 = Color(0.12835406, 0.69577837, 0.8972595, 1)
+shader_parameter/pulse_strength = 0.0
+shader_parameter/alpha = 0.6450000306375
+shader_parameter/edge_darkening = 1.0
+
+[node name="ColorRect" type="ColorRect" unique_id=1571458483]
+material = SubResource("ShaderMaterial_ble6a")
+offset_right = 1919.0
+offset_bottom = 1082.0
+script = ExtResource("2_lo7u7")
+metadata/type = 0

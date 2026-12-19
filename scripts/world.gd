@@ -159,15 +159,16 @@ func complete_level(next_level: PackedScene) -> void:
 
 
 func _on_mirror_red_red_mirror_player(body: Node2D) -> void:
-	if body != player1:
+	if not (body is CollisionObject2D):
 		return
 
 	# Переключаем физические слои
 	body.collision_layer = 2
 	body.collision_mask = 2
 
-	# Переключаем прозрачность миров
-	set_world(true)
+	# Переключаем прозрачность миров (только для игрока)
+	if body == player1:
+		set_world(true)
 
 func set_world(red_active: bool) -> void:
 	if not tilemap_blue or not tilemap_red:
@@ -192,15 +193,16 @@ func set_world(red_active: bool) -> void:
 
 
 func _on_mirror_blue_blue_mirror_player(body: Node2D) -> void:
-	if body != player1:
+	if not (body is CollisionObject2D):
 		return
 
 	# Переключаем физические слои
 	body.collision_layer = 1
 	body.collision_mask = 1
 
-	# Переключаем прозрачность миров
-	set_world(false)
+	# Переключаем прозрачность миров (только для игрока)
+	if body == player1:
+		set_world(false)
 
 
 func _on_mirror_flip_flip_mirror(body: Node2D) -> void:
