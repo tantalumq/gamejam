@@ -1,4 +1,26 @@
 [gd_scene format=3 uid="uid://bsgqqwwrtw65w"]
 
+[ext_resource type="Script" uid="uid://bwrx01cs8r7p1" path="res://scripts/camera_shake.gd" id="1_shake"]
+[ext_resource type="Shader" uid="uid://bg1qr0c2ld6s7" path="res://scenes/vignnette.gdshader" id="2_h73wr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qnfst"]
+shader = ExtResource("2_h73wr")
+shader_parameter/vignette_strength = 1.0000000475
+shader_parameter/vignette_softness = 0.450000021375
+shader_parameter/scanline_alpha = 0.0090000004275
+
 [node name="Camera2D" type="Camera2D" unique_id=2139004318]
 zoom = Vector2(3, 3)
+script = ExtResource("1_shake")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=247334471]
+layer = 5
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1610754723]
+material = SubResource("ShaderMaterial_qnfst")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
