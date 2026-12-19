@@ -52,7 +52,7 @@ func _can_use(body: Node2D) -> bool:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if _can_use(body) and not mirror:
+	if _can_use(body):
 		if red_mirror_player.get_connections().is_empty():
 			var level := owner if owner and owner.has_method("_on_mirror_red_red_mirror_player") else get_tree().current_scene
 			if level and level.has_method("_on_mirror_red_red_mirror_player"):
