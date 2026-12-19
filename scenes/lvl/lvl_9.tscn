@@ -7,9 +7,9 @@
 [ext_resource type="Shader" uid="uid://rwht48412b6p" path="res://assets/bad_ending.gdshader" id="6_vb5vk"]
 [ext_resource type="Texture2D" uid="uid://ch3qj4oc3tyqo" path="res://assets/sprites/tata.png" id="7_i7m1m"]
 [ext_resource type="PackedScene" uid="uid://d3huupmg5a75n" path="res://scenes/level_exit.tscn" id="8_yyglf"]
-[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_2.tscn" id="9_d63ta"]
+[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="9_d63ta"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="10_tuqr8"]
-[ext_resource type="PackedScene" uid="uid://ulyu5ldwowl3" path="res://scenes/Mirrors/mirror_red.tscn" id="10_u7i5m"]
+[ext_resource type="PackedScene" uid="uid://dr1jt3pplvuld" path="res://scenes/Mirrors/mirror_blue.tscn" id="10_u7i5m"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_71j4m"]
 shader = ExtResource("6_vb5vk")
@@ -43,6 +43,10 @@ tile_map_data = PackedByteArray("AAAAAAMAAgADAAMAAAAAAAQAAgACAAQAAAAAAAUAAgACAAQ
 
 [node name="TileMap3" parent="." unique_id=1245262731 instance=ExtResource("3_p4jaj")]
 tile_map_data = PackedByteArray("AAAMABAABAAAAAAAAQANABAABAAAAAAAAQAOABAABAAAAAAAAQAPABAABAAAAAAAAQAQABAABAAAAAAAAQARABAABAAAAAAAAQA=")
+
+[node name="MirrorBlue" parent="." unique_id=1461594634 instance=ExtResource("10_u7i5m")]
+position = Vector2(153, 253.99998)
+scale = Vector2(1.525, 1.525)
 
 [node name="Player" parent="." unique_id=1043743933 groups=["Player"] instance=ExtResource("4_essgt")]
 position = Vector2(66, 253)
@@ -84,8 +88,5 @@ theme_override_font_sizes/font_size = 38
 text = "Двигаемся - (←, →, ↑,)"
 horizontal_alignment = 1
 
-[node name="MirrorRed" parent="." unique_id=381449240 instance=ExtResource("10_u7i5m")]
-position = Vector2(166, 254)
-scale = Vector2(1.525, 1.525)
-
+[connection signal="blue_mirror_player" from="MirrorBlue" to="." method="_on_mirror_blue_blue_mirror_player"]
 [connection signal="died" from="Player" to="." method="_on_player_died"]
