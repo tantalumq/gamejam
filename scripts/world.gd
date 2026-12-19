@@ -65,6 +65,8 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
 		_on_player_died()
+	if event.is_action_pressed("esc"):
+		create_scene("res://scenes/pause.tscn")
 
 
 func animate_shader(from: float, to: float) -> void:
@@ -278,3 +280,13 @@ func _remove_shoot_nodes_recursive(parent: Node) -> void:
 			child.queue_free()
 		else:
 			_remove_shoot_nodes_recursive(child)
+
+func create_scene(scene_path: String) -> void:
+	var scene := load(scene_path) as PackedScene
+
+	if scene:
+		var canvas_layer := CanvasLayer.new()
+		canvas_layer.layer = 2
+		add_child(canvas_layer)
+
+		canvas_layer.add_child(scene.instantiate())
