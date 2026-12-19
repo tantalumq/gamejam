@@ -1,8 +1,23 @@
 [gd_scene format=3 uid="uid://ogp86fpurl1n"]
 
 [ext_resource type="Script" uid="uid://yqdt4lw7yyex" path="res://scenes/settings.gd" id="1_r6d6q"]
-[ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_6wm04"]
+[ext_resource type="Shader" uid="uid://detjgu2otwj7w" path="res://scenes/begin/begin.gdshader" id="2_es4n0"]
 [ext_resource type="FontFile" uid="uid://cgpafm40ppucl" path="res://fonts/ft_RUBIKDIRT-REGULAR.TTF" id="3_6wm04"]
+[ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="3_gis3k"]
+[ext_resource type="Script" uid="uid://cbti4dyw7d4u6" path="res://scenes/begin/image.gd" id="4_83j8s"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gjs24"]
+shader = ExtResource("2_es4n0")
+shader_parameter/line_color = Color(0.79607844, 0.17851107, 0.4625641, 1)
+shader_parameter/vanishing_point = Vector2(0.5, 0.15)
+shader_parameter/depth_gradient = 5.0
+shader_parameter/v_line_density = 50.0
+shader_parameter/v_line_sin_cutoff = 0.9
+shader_parameter/h_line_density = 50.0
+shader_parameter/h_line_sin_cutoff = 0.9
+shader_parameter/h_line_scroll_rate = -0.02
+shader_parameter/horizon_y_uv = 0.25
+shader_parameter/fade_horizon_y_uv = 0.75
 
 [node name="Settings" type="Control" unique_id=1092104496 node_paths=PackedStringArray("button_jump", "button_right", "button_left") groups=["Settings"]]
 layout_mode = 3
@@ -16,10 +31,18 @@ button_jump = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContain
 button_right = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right")
 button_left = NodePath("MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1626380695]
-position = Vector2(964.50006, 550.5)
-scale = Vector2(15.023438, 8.4453125)
-texture = ExtResource("2_6wm04")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1216881407]
+layout_mode = 0
+offset_right = 1933.0
+offset_bottom = 1082.0
+color = Color(0.4, 0.19224039, 0.35228068, 1)
+
+[node name="Image" type="Sprite2D" parent="." unique_id=2144961670]
+material = SubResource("ShaderMaterial_gjs24")
+position = Vector2(965.04694, 537.5)
+scale = Vector2(5.260417, 3.7048607)
+texture = ExtResource("3_gis3k")
+script = ExtResource("4_83j8s")
 
 [node name="TextureRect" type="Sprite2D" parent="." unique_id=1175844793]
 position = Vector2(159.99998, 90.49999)
@@ -27,12 +50,12 @@ position = Vector2(159.99998, 90.49999)
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1473180030]
 layout_mode = 0
 offset_left = 27.000015
-offset_top = 6.0
 offset_right = 1894.0
-offset_bottom = 1052.0
+offset_bottom = 1043.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=2005735436]
 layout_mode = 2
+size_flags_horizontal = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer2/HBoxContainer" unique_id=1072238606]
 layout_mode = 2
@@ -89,6 +112,30 @@ theme_override_fonts/font = ExtResource("3_6wm04")
 theme_override_font_sizes/font_size = 100
 text = "D"
 
+[node name="Label" type="Label" parent="." unique_id=642660712]
+layout_mode = 0
+offset_right = 1915.0
+offset_bottom = 254.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Настройки"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit" type="Button" parent="." unique_id=1699907131]
+custom_minimum_size = Vector2(125, 100)
+layout_mode = 0
+offset_left = 736.0
+offset_top = 902.0
+offset_right = 1120.0
+offset_bottom = 1029.0
+theme_override_fonts/font = ExtResource("3_6wm04")
+theme_override_font_sizes/font_size = 100
+text = "Назад
+"
+
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer/Button_Jump" to="." method="_on_button_jump_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer2/Button_Right" to="." method="_on_button_right_pressed"]
 [connection signal="pressed" from="MarginContainer2/HBoxContainer/VBoxContainer/HBoxContainer3/Button_Left" to="." method="_on_button_left_pressed"]
+[connection signal="pressed" from="Exit" to="." method="_on_exit_pressed"]
