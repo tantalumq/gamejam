@@ -39,6 +39,9 @@ var active_sprite: AnimatedSprite2D
 var _was_on_floor: bool = false
 var _squash_tween: Tween
 
+@onready var jump_particles: CPUParticles2D = get_node_or_null("JumpParticles")
+@onready var death_particles: CPUParticles2D = get_node_or_null("DeathParticles")
+
 func _ready() -> void:
 	# Скрываем оба спрайта
 	player_sprites.hide()
@@ -80,7 +83,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		coyote_timer = 0.0
 		jump_buffer_timer = 0.0
-		_squash(Vector2(0.78, 1.25))
+		_squash(Vector2(0.62, 1.42))
+		_emit_jump_particles()
 
 	# Движение влево и вправо
 	var direction := Input.get_axis(left_action, right_action)
@@ -101,7 +105,8 @@ func _physics_process(delta: float) -> void:
 
 	var on_floor_now := is_on_floor()
 	if on_floor_now and not _was_on_floor:
-		_squash(Vector2(1.25, 0.78))
+		_squash(Vector2(1.42, 0.62))
+		_emit_jump_particles()
 	_was_on_floor = on_floor_now
 
 
@@ -124,7 +129,10 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
-	visible = false
+	if active_sprite:
+		active_sprite.hide()
+	if death_particles:
+		death_particles.restart()
 	detector.set_deferred("monitoring", false)
 	detector.set_deferred("monitorable", false)
 	
@@ -138,6 +146,8 @@ func respawn() -> void:
 	is_dead = false
 	visible = true
 	if active_sprite:
+		active_sprite.show()
+		active_sprite.scale = Vector2.ONE
 		active_sprite.play(&"Idle")
 	detector.set_deferred("monitoring", true)
 	detector.set_deferred("monitorable", true)
@@ -194,7 +204,7 @@ func flip() -> void:
 	velocity.y = 0
 
 
-func _squash(target_scale: Vector2, duration: float = 0.14) -> void:
+func _squash(target_scale: Vector2, duration: float = 0.22) -> void:
 	if not active_sprite:
 		return
 	if _squash_tween and _squash_tween.is_valid():
@@ -204,3 +214,11 @@ func _squash(target_scale: Vector2, duration: float = 0.14) -> void:
 	_squash_tween.set_trans(Tween.TRANS_BACK)
 	_squash_tween.set_ease(Tween.EASE_OUT)
 	_squash_tween.tween_property(active_sprite, "scale", Vector2.ONE, duration)
+
+
+func _emit_jump_particles() -> void:
+	if not jump_particles:
+		return
+	jump_particles.position.y = -7.0 if is_upside_down else 7.0
+	jump_particles.direction.y = 1.0 if is_upside_down else -1.0
+	jump_particles.restart()
