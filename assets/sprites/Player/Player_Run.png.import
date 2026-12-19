@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqbwolb68rwpt"
-path="res://.godot/imported/Player_Idle.png-6a568c1cb191d55aa5f74c94d7faf380.ctex"
+uid="uid://ce4pwvfie3rpg"
+path="res://.godot/imported/Player_Run.png-1d640f81e612b5002bc50f9e838544fc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/Player_Idle.png"
-dest_files=["res://.godot/imported/Player_Idle.png-6a568c1cb191d55aa5f74c94d7faf380.ctex"]
+source_file="res://assets/sprites/Player/Player_Run.png"
+dest_files=["res://.godot/imported/Player_Run.png-1d640f81e612b5002bc50f9e838544fc.ctex"]
 
 [params]
 
