@@ -27,12 +27,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Enemy"):
-		return
 	if body.is_in_group("Player"):
 		var player := body as Player
 		if player and not player.is_dead and not player.controls_locked:
 			player.die()
-		queue_free()
-		return
-	queue_free()
+			queue_free()
