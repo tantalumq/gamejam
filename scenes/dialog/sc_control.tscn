@@ -2,11 +2,15 @@
 
 [ext_resource type="Script" uid="uid://phnxhjbk5k34" path="res://scenes/dialog/sc_control.gd" id="1_271v1"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="2_oe482"]
-[ext_resource type="AudioStream" path="res://assets/sfx/883407__signaturesoundsorg__warm_ui_click_6.wav" id="3_blip"]
-[ext_resource type="AudioStream" path="res://scenes/begin/background.mp3" id="4_bgm"]
-[ext_resource type="AudioStream" path="res://assets/sfx/portal-chime.ogg" id="5_portal"]
+[ext_resource type="AudioStream" uid="uid://b7muxhfeeqitw" path="res://assets/sfx/883407__signaturesoundsorg__warm_ui_click_6.wav" id="3_blip"]
+[ext_resource type="AudioStream" uid="uid://dsdcwf58iwqn3" path="res://assets/sfx/portal-chime.ogg" id="5_portal"]
 [ext_resource type="Texture2D" uid="uid://dqbwolb68rwpt" path="res://assets/sprites/Player/Player_Idle.png" id="6_player"]
 [ext_resource type="Texture2D" uid="uid://bfu3j0hmfniq8" path="res://assets/sprites/Mirrors/Mirror_Gold.png" id="7_mirror"]
+[ext_resource type="AudioStream" uid="uid://bcuct111vy5qy" path="res://scenes/aa.mp3" id="7_to2py"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_player"]
+atlas = ExtResource("6_player")
+region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p8b7r"]
 bg_color = Color(0, 0, 0, 1)
@@ -16,10 +20,6 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_player"]
-atlas = ExtResource("6_player")
-region = Rect2(0, 0, 16, 16)
-
 [node name="Control" type="Control" unique_id=1516658419]
 layout_mode = 3
 anchors_preset = 15
@@ -28,7 +28,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_271v1")
-next_scene_path = "res://scenes/lvl/lvl_1.tscn"
 
 [node name="Background" type="ColorRect" parent="." unique_id=1100000001]
 layout_mode = 1
@@ -123,7 +122,7 @@ stream = ExtResource("5_portal")
 volume_db = -4.0
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1100000008]
-stream = ExtResource("4_bgm")
+stream = ExtResource("7_to2py")
 volume_db = -8.0
 autoplay = true
 bus = &"Music"
