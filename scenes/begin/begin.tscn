@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://dq86xpu1yktg3" path="res://scenes/begin/begin.gd" id="1_35awj"]
 [ext_resource type="Texture2D" uid="uid://uu1l1yori0uu" path="res://assets/textures/image.webp" id="1_fojrt"]
 [ext_resource type="Texture2D" uid="uid://c8vmnqfl2d70o" path="res://assets/textures/banners/img_begin.png" id="1_l8mcf"]
-[ext_resource type="PackedScene" uid="uid://d2cvy5r3vm0yt" path="res://scenes/lvl/lvl_1.tscn" id="2_urv1n"]
+[ext_resource type="PackedScene" uid="uid://5gvw0j4qodoc" path="res://scenes/dialog/sc_control.tscn" id="2_urv1n"]
 [ext_resource type="Script" uid="uid://cbti4dyw7d4u6" path="res://scenes/begin/image.gd" id="2_wgxqb"]
 [ext_resource type="PackedScene" uid="uid://ogp86fpurl1n" path="res://scenes/settings.tscn" id="3_0uyha"]
 [ext_resource type="FontFile" uid="uid://dxndo3ow4wam" path="res://fonts/ft_Undertale-Battle-Font.ttf" id="3_tj1h5"]
