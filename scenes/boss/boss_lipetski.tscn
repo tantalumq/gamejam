@@ -63,6 +63,7 @@ shader_parameter/flash_color = Color(1, 1, 1, 0)
 
 [node name="BossLipetski" type="Node2D" unique_id=1905051256]
 script = ExtResource("1_script")
+credits_scene_path = "uid://l6wv0gp2u6ag"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1116908644]
 position = Vector2(960, 540)
