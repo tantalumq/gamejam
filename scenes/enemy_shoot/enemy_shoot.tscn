@@ -94,7 +94,7 @@ script = ExtResource("1_sen4i")
 player_sprites = NodePath("EnemySprite")
 enemy_sprites = NodePath("EnemySprite")
 collision = NodePath("CollisionShape2D")
-area_collision = NodePath("Detector/CollisionShape2D")
+area_collision = NodePath("Area2D/CollisionShape2D")
 enemy_detector = NodePath("Area2D")
 detector = NodePath("Area2D")
 

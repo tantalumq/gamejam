@@ -25,11 +25,13 @@ var player1_pos: Vector2
 var is_transitioning: bool = false
 var is_red_world: bool = false
 var enemy_spawn_positions: Dictionary = {}
+var _pause_layer: CanvasLayer = null
 
 signal restart
 
 
 func _ready() -> void:
+	Engine.time_scale = 1.0
 	RenderingServer.set_default_clear_color(Color.BLACK)
 	_ensure_level_music()
 	player1_pos = player1.global_position
@@ -64,13 +66,21 @@ func _ready() -> void:
 	animate_shader(radius_start, radius_end)
 
 
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
+
 func _input(event: InputEvent) -> void:
-	#if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_R or event.keycode == KEY_R):
-	#	_on_player_died()
+	if is_transitioning:
+		return
 	if event.is_action_pressed("restart"):
-		_on_player_died()
+		if is_instance_valid(player1) and not player1.is_dead:
+			player1.die()
+		else:
+			_on_player_died()
 	if event.is_action_pressed("esc"):
-		create_scene("res://scenes/pause.tscn")
+		if not is_instance_valid(_pause_layer):
+			create_scene("res://scenes/pause.tscn")
 
 
 func _ensure_level_music() -> void:
@@ -209,7 +219,7 @@ func unlock_all_controls() -> void:
 			enemy.unlock_controls()
 
 
-func complete_level(next_level: PackedScene) -> void:
+func complete_level(next_level: PackedScene, next_level_path: String = "") -> void:
 	if is_transitioning:
 		return
 
@@ -220,8 +230,11 @@ func complete_level(next_level: PackedScene) -> void:
 
 	if next_level:
 		get_tree().change_scene_to_packed(next_level)
+	elif next_level_path != "":
+		get_tree().change_scene_to_file(next_level_path)
 	else:
 		push_warning("LevelExit: next_level не назначен!")
+		await animate_shader(radius_start, radius_end)
 		is_transitioning = false
 		unlock_all_controls()
 
@@ -318,5 +331,6 @@ func create_scene(scene_path: String) -> void:
 		var canvas_layer := CanvasLayer.new()
 		canvas_layer.layer = 2
 		add_child(canvas_layer)
+		_pause_layer = canvas_layer
 
 		canvas_layer.add_child(scene.instantiate())

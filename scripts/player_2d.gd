@@ -146,7 +146,7 @@ func die() -> void:
 	if death_particles:
 		death_particles.restart()
 	SFX.play_death(get_tree(), is_in_group("Enemy"))
-	if collision and is_in_group("Enemy"):
+	if collision:
 		collision.set_deferred("disabled", true)
 	detector.set_deferred("monitoring", false)
 	detector.set_deferred("monitorable", false)
@@ -159,6 +159,9 @@ func respawn() -> void:
 		flip()
 	velocity = Vector2.ZERO
 	is_dead = false
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	_was_on_floor = false
 	visible = true
 	reset_physics_interpolation()
 	if active_sprite:

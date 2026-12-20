@@ -54,7 +54,7 @@ func _can_use(body: Node2D) -> bool:
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body is Player and _can_use(body):
+	if (body is Player or body is Enemy) and _can_use(body):
 		mirror = true
 		var ef = effect.instantiate()
 		get_parent().add_child(ef)

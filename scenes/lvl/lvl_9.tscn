@@ -66,6 +66,7 @@ position = Vector2(320, 180)
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("8_yyglf")]
 position = Vector2(604, 296)
 scale = Vector2(2, 2)
+next_level_path = "res://scenes/boss/boss_lipetski.tscn"
 
 [node name="RedSpikes" parent="." unique_id=317829413 instance=ExtResource("3_p4jaj")]
 modulate = Color(0.7411765, 0, 0, 1)
