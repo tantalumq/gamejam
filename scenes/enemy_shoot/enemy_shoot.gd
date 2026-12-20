@@ -129,7 +129,7 @@ func _physics_process(delta: float) -> void:
 # Цикл стрельбы
 func cycle() -> void:
 	while is_inside_tree():
-		if strelok and !controls_locked:
+		if strelok and not controls_locked and not is_dead:
 			detect.set_deferred("disabled", false)
 			await get_tree().create_timer(0.05).timeout
 
@@ -144,7 +144,9 @@ func cycle() -> void:
 
 # Стрельба по игроку
 func _on_detector_body_entered(body: Node2D) -> void:
-	if not body.is_in_group("Player"):
+	if is_dead or controls_locked or not body.is_in_group("Player"):
+		return
+	if "is_dead" in body and body.is_dead:
 		return
 
 	var shoot = scene.instantiate()
@@ -222,6 +224,9 @@ func respawn() -> void:
 
 	velocity = Vector2.ZERO
 	is_dead = false
+	coyote_timer = 0.0
+	jump_buffer_timer = 0.0
+	_was_on_floor = false
 	reset_physics_interpolation()
 
 	if active_sprite:

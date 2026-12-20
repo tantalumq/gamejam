@@ -33,6 +33,8 @@ func _ready() -> void:
 
 
 func _can_press(body: Node2D) -> bool:
+	if "is_dead" in body and body.is_dead:
+		return false
 	if body.is_in_group("Player"):
 		return true
 	if allow_enemy and body.is_in_group("Enemy"):
@@ -60,7 +62,9 @@ func _on_body_exited(body: Node2D) -> void:
 
 	if bodies_on_plate.is_empty() and is_pressed and not stay_pressed:
 		_set_pressed(false)
-		SFX.play_button(get_tree(), false)
+		var level := get_tree().current_scene
+		if not (level and "is_transitioning" in level and level.is_transitioning):
+			SFX.play_button(get_tree(), false)
 
 
 func _set_pressed(state: bool) -> void:
@@ -91,4 +95,10 @@ func _apply_walls_state(active: bool) -> void:
 
 func reset() -> void:
 	bodies_on_plate.clear()
-	_set_pressed(false)
+	var was_pressed := is_pressed
+	is_pressed = false
+	if visual:
+		visual.position.y = start_visual_y
+	_apply_walls_state(false)
+	if was_pressed:
+		released.emit()

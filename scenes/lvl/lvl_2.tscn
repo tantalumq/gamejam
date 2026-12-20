@@ -49,7 +49,6 @@ texture = ExtResource("2_0helg")
 
 [node name="Camera2D" parent="." unique_id=2139004318 instance=ExtResource("5_yyuwu")]
 position = Vector2(320, 180)
-script = null
 
 [node name="LevelExit" parent="." unique_id=1790566953 instance=ExtResource("5_0helg")]
 position = Vector2(611, 250)

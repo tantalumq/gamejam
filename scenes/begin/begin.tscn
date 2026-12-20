@@ -428,6 +428,7 @@ speed_scale = 2.17
 [node name="Begin" type="AudioStreamPlayer" parent="." unique_id=1165524228]
 stream = ExtResource("4_em7bw")
 autoplay = true
+bus = &"Music"
 
 [node name="CreditsPanel" type="Panel" parent="." unique_id=273664665]
 visible = false
