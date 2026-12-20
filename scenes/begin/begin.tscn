@@ -434,9 +434,9 @@ bus = &"Music"
 visible = false
 anchors_preset = -1
 offset_left = 200.0
-offset_top = 150.0
+offset_top = 250.0
 offset_right = 1720.0
-offset_bottom = 930.0
+offset_bottom = 800.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_35awj")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CreditsPanel" unique_id=654832807]
@@ -444,6 +444,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 20
@@ -463,12 +464,7 @@ text = "Команда:
 ИИ-ассистенты (помощь с кодом и шейдерами)
 Шрифт: Undertale Battle Font
 Графика и уровни: созданы командой на джеме 
-Звуки: freesound.org (CC0)
-Управление: 
-A / D или ← / → — движение 
-W / ↑ — прыжок 
-R — рестарт уровня 
-Esc — пауза"
+Звуки: freesound.org (CC0) , Кадак Дмитрий Игоревич (вся музыка)"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="CreditsPanel/VBoxContainer" unique_id=712463734]
